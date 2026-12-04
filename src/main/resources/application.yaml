@@ -1,0 +1,40 @@
+server:
+  port: 8080
+  servlet:
+    context-path: /api/v1
+  shutdown: graceful
+
+spring:
+  application:
+    name: springai
+  config:
+    import: optional:classpath:environment-variables.properties
+
+  threads:
+    virtual:
+      enabled: true
+
+  ai:
+    model:
+      chat: openai
+      embedding: openai
+    openai:
+      api-key: ${OPENAI_API_KEY}
+      chat:
+        model: ${OPENAI_MODEL}
+        temperature: ${OPENAI_TEMPERATURE}
+      embedding:
+        model: text-embedding-3-small
+
+  management:
+    endpoints:
+      web:
+        exposure:
+          include: health,info,metrics
+
+  datasource:
+    driver-class-name: org.postgresql.Driver
+    url: ${SPRING_DATASOURCE_URL}
+    username: ${SPRING_DATASOURCE_USERNAME}
+    password: ${SPRING_DATASOURCE_PASSWORD}
+

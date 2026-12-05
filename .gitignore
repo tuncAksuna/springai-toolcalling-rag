@@ -32,4 +32,5 @@ build/
 ### VS Code ###
 .vscode/
 
-src/**/environment-variables.properties
+src/main/resources/environment-variables.properties
+/docs/implementations.txt

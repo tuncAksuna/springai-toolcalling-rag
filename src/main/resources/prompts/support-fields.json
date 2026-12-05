@@ -1,0 +1,86 @@
+{
+  "fields": [
+    {
+      "name": "ID",
+      "type": "LONG",
+      "description": "Internal lawsuit record identifier",
+      "aliases": [
+        "id",
+        "kayýt no",
+        "kayýt numarasý"
+      ]
+    },
+    {
+      "name": "FILE_NO",
+      "type": "STRING",
+      "description": "Lawsuit file number",
+      "aliases": [
+        "dosya no",
+        "dosya numarasý",
+        "esas no",
+        "esas numarasý"
+      ]
+    },
+    {
+      "name": "TOPIC",
+      "type": "STRING",
+      "description": "Subject of the lawsuit",
+      "aliases": [
+        "konu",
+        "dava konusu"
+      ]
+    },
+    {
+      "name": "AMOUNT",
+      "type": "DECIMAL",
+      "description": "Total lawsuit amount in TRY",
+      "aliases": [
+        "tutar",
+        "dava tutarý",
+        "dava bedeli"
+      ]
+    },
+    {
+      "name": "FINALIZED_AMOUNT",
+      "type": "DECIMAL",
+      "description": "Finalized lawsuit amount in TRY",
+      "aliases": [
+        "kesinleþen tutar",
+        "kesinleþen miktar",
+        "kesinleþmiþ tutar"
+      ]
+    },
+    {
+      "name": "PAID_AMOUNT",
+      "type": "DECIMAL",
+      "description": "Total amount already paid in TRY",
+      "aliases": [
+        "ödenen tutar",
+        "ödenen miktar",
+        "ödeme tutarý",
+        "yapýlan ödeme",
+        "toplam ödeme",
+        "ödenmiþ tutar"
+      ]
+    }
+  ],
+  "unsupportedFields": [
+    "balance",
+    "bakiye",
+    "kalan tutar",
+    "kalan borç",
+    "mahkeme",
+    "taraf bilgileri",
+    "dava tarihi"
+  ],
+  "restrictedFields": [
+    "secrecyNote",
+    "secrecyChangedAt",
+    "gizlilik notu",
+    "gizlilik deðiþiklik tarihi",
+    "organizationId",
+    "zoneId",
+    "regionId",
+    "venueId"
+  ]
+}

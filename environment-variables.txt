@@ -1,0 +1,11 @@
+# Bu dosya ORNEKTIR. Gercek degerleri iceren dosyayi su adla olusturun:
+
+# PostgreSQL
+SPRING_DATASOURCE_URL=jdbc:postgresql://localhost:5432/springai
+SPRING_DATASOURCE_USERNAME=postgres
+SPRING_DATASOURCE_PASSWORD=change-me
+
+# OpenAI
+OPENAI_API_KEY=sk-your-api-key
+OPENAI_MODEL=gpt-4o-mini
+OPENAI_TEMPERATURE=0.1

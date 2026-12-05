@@ -1,0 +1,27 @@
+{
+  "version": "1.0.0",
+  "allowedActions": [
+    "SEARCH"
+  ],
+  "deniedActions": [
+    "CREATE",
+    "UPDATE",
+    "DELETE",
+    "CLOSE",
+    "AGGREGATE",
+    "GROUP",
+    "ACCESS_SENSITIVE_DATA",
+    "ANSWER_QUESTION",
+    "UNKNOWN"
+  ],
+  "supportedOperations": [
+    "FILTER",
+    "SORT",
+    "PAGINATE",
+    "FLAT_AND",
+    "FLAT_OR"
+  ],
+  "maxRecordCount": 50,
+  "defaultPageSize": 20,
+  "maxPromptLength": 100
+}

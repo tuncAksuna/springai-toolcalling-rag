@@ -1,0 +1,134 @@
+src/main/java/com/tuncode/springai/application/service/port/in/LawsuitChatBasicToolService.java
+  h_ebf760dd6df25b 1-23
+environment-variables.txt
+  s_f8d7c137355d9f::t_666d59facb47e9 1-11
+src/main/java/com/tuncode/springai/application/model/enums/EnumFilterOperator.java
+  h_ebf760dd6df25b 1-21
+src/main/java/com/tuncode/springai/application/service/LawsuitChatServiceImpl.java
+  h_ebf760dd6df25b 1-49
+src/main/java/com/tuncode/springai/api/model/request/ChatRequest.java
+  h_ebf760dd6df25b 1-9
+src/main/java/com/tuncode/springai/application/model/LawsuitDto.java
+  h_ebf760dd6df25b 1-13
+src/main/java/com/tuncode/springai/application/config/PromptGuardRail.java
+  h_ebf760dd6df25b 1-68
+src/main/java/com/tuncode/springai/infrastructure/mapper/LawsuitPersistenceMapper.java
+  h_ebf760dd6df25b 1-20
+.gitignore
+  h_ebf760dd6df25b 35-36
+src/main/java/com/tuncode/springai/application/model/LawsuitSort.java
+  h_ebf760dd6df25b 1-62
+src/main/java/com/tuncode/springai/application/model/LawsuitFilter.java
+  h_ebf760dd6df25b 1-36
+src/main/java/com/tuncode/springai/infrastructure/util/SpecUtil.java
+  h_ebf760dd6df25b 1-323
+src/main/java/com/tuncode/springai/application/service/port/out/LawsuitPersistencePort.java
+  s_f8d7c137355d9f::t_d1db0f5ea6f16b 14
+  h_ebf760dd6df25b 1-4,7-13,15-24
+  s_f8d7c137355d9f::t_cb9c7c33501eaa 5-6
+src/main/java/com/tuncode/springai/application/model/LawsuitSearchRequest.java
+  h_ebf760dd6df25b 1-71
+src/main/java/com/tuncode/springai/application/model/LawsuitSearchResult.java
+  h_ebf760dd6df25b 1-14
+src/main/java/com/tuncode/springai/application/service/LawsuitChatDynamicToolServiceImpl.java
+  s_f8d7c137355d9f::t_a7e67a29d1fc91 39
+  h_ebf760dd6df25b 1-38,40-45
+src/main/java/com/tuncode/springai/application/service/port/in/LawsuitChatDynamicToolService.java
+  h_ebf760dd6df25b 1-9
+src/main/java/com/tuncode/springai/application/tools/LawsuitDynamicToolCallingTools.java
+  h_ebf760dd6df25b 1-76
+src/main/java/com/tuncode/springai/application/model/AiPolicyDefinition.java
+  h_ebf760dd6df25b 1-36
+src/main/java/com/tuncode/springai/application/config/PromptPolicyRegistry.java
+  h_ebf760dd6df25b 1-54
+src/main/java/com/tuncode/springai/application/config/GuardRailPolicy.java
+  h_ebf760dd6df25b 1-86
+src/main/resources/prompts/supported-actions.json
+  h_ebf760dd6df25b 1-27
+src/main/java/com/tuncode/springai/application/tools/LawsuitBasicToolCallingTools.java
+  h_ebf760dd6df25b 1-89
+src/main/java/com/tuncode/springai/application/model/IntentClassification.java
+  h_ebf760dd6df25b 1-15
+src/main/java/com/tuncode/springai/application/config/AiConfig.java
+  h_ebf760dd6df25b 1-3,5-45
+  s_f8d7c137355d9f::t_847d27fb8c459c 4
+pom.xml
+  h_ebf760dd6df25b 38,41-46
+  s_f8d7c137355d9f::t_09bf0d0cd59b96 39-40
+  s_f8d7c137355d9f::t_4b92d0bc7436f7 104-115
+  s_f8d7c137355d9f::t_c14bbfb130e77a 103
+src/main/java/com/tuncode/springai/application/mapper/LawsuitApplicationMapper.java
+  h_ebf760dd6df25b 1-21
+src/main/java/com/tuncode/springai/api/controller/ChatController.java
+  h_ebf760dd6df25b 1-28
+src/main/java/com/tuncode/springai/application/model/enums/EnumSortDirection.java
+  h_ebf760dd6df25b 1-6
+src/main/resources/application.yaml
+  h_ebf760dd6df25b 2,29-35
+  s_f8d7c137355d9f::t_bd47d9586b5e30 43-53
+  s_f8d7c137355d9f::t_a0e4fc30c247de 54
+src/main/java/com/tuncode/springai/infrastructure/specification/LawsuitSpecification.java
+  h_ebf760dd6df25b 1-37
+src/main/java/com/tuncode/springai/infrastructure/entity/LawsuitEntity.java
+  h_ebf760dd6df25b 1-66
+src/main/java/com/tuncode/springai/application/model/GuardrailDecision.java
+  h_ebf760dd6df25b 1-13
+src/main/java/com/tuncode/springai/application/model/enums/EnumUserIntent.java
+  h_ebf760dd6df25b 1-13
+README.md
+  s_f8d7c137355d9f::t_99e6278d810e65 1-178
+src/main/java/com/tuncode/springai/application/service/AiChatService.java
+  h_ebf760dd6df25b 1-35,39-51,53-54,57-83
+  s_f8d7c137355d9f::t_19772944ddc2fb 37
+  s_f8d7c137355d9f::t_d6eb93dd9abd74 36,38
+  s_f8d7c137355d9f::t_865c3cb2b95112 52,55-56
+src/main/java/com/tuncode/springai/application/service/port/in/AiChatPort.java
+  h_ebf760dd6df25b 1-9
+src/main/java/com/tuncode/springai/application/model/enums/EnumLawsuitField.java
+  h_ebf760dd6df25b 1-31
+src/main/java/com/tuncode/springai/infrastructure/adapter/LawsuitCommandPortAdapter.java
+  s_f8d7c137355d9f::t_75853960c96cdf 9-11
+  s_f8d7c137355d9f::t_cf623a8e1a7a31 25-26
+  h_ebf760dd6df25b 1-8,12-24,27-53
+src/main/java/com/tuncode/springai/application/model/enums/EnumLogicalOperator.java
+  h_ebf760dd6df25b 1-6
+src/main/java/com/tuncode/springai/application/model/ChatResponse.java
+  h_ebf760dd6df25b 1-4
+src/main/java/com/tuncode/springai/application/model/enums/EnumRequestedAction.java
+  h_ebf760dd6df25b 1-14
+src/main/java/com/tuncode/springai/infrastructure/repository/LawsuitRepository.java
+  h_ebf760dd6df25b 1-27
+"docs/Spring AI.postman_collection.json"
+  h_ebf760dd6df25b 1-131
+src/main/resources/data/lawsuit-test-datas.csv
+  h_ebf760dd6df25b 1-9
+src/main/resources/prompts/classification-examples.json
+  h_ebf760dd6df25b 1-162
+src/main/resources/prompts/intent-classifier.st
+  h_ebf760dd6df25b 1-217
+src/main/resources/prompts/lawsuit-assistant.st
+  h_ebf760dd6df25b 1-87
+src/main/resources/prompts/support-fields.json
+  h_ebf760dd6df25b 1-86
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.5",
+  "base_commit_sha": "ac403dc598a15b446a490e25659181f50c17d374",
+  "prompts": {},
+  "humans": {
+    "h_ebf760dd6df25b": {
+      "author": "caksuna <caksuna@innova.com.tr>"
+    }
+  },
+  "sessions": {
+    "s_f8d7c137355d9f": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "1e231469-6765-4e5c-a7fc-e6eab47e111d",
+        "model": "claude-sonnet-5-5"
+      },
+      "human_author": "caksuna <caksuna@innova.com.tr>"
+    }
+  }
+}

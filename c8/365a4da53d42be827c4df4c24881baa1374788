@@ -1,0 +1,32 @@
+README.md
+  s_b5109270d578a5::t_c79f4afae5e5d3 66
+  s_b5109270d578a5::t_e8671830e73d01 68-71,74-75
+  s_b5109270d578a5::t_34b82fe54d79a6 47-56
+  s_b5109270d578a5::t_34673d8b57ec25 25-30,36,39
+  h_ebf760dd6df25b 31-35,37-38,62,72-73
+  s_b5109270d578a5::t_0b16814024a342 171
+  s_b5109270d578a5::t_205f9dfa51b6f8 195-198,200-201
+  s_b5109270d578a5::t_b6bb2881e7c38b 67
+  s_b5109270d578a5::t_313e4e345ddb02 61,63-65
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.5",
+  "base_commit_sha": "c8365a4da53d42be827c4df4c24881baa1374788",
+  "prompts": {},
+  "humans": {
+    "h_ebf760dd6df25b": {
+      "author": "caksuna <caksuna@innova.com.tr>"
+    }
+  },
+  "sessions": {
+    "s_b5109270d578a5": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "795acb10-bf9f-4640-817b-2d0762ea849c",
+        "model": "unknown"
+      },
+      "human_author": "caksuna <caksuna@innova.com.tr>"
+    }
+  }
+}

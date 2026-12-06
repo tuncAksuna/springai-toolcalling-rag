@@ -1,0 +1,95 @@
+src/main/resources/prompts/policies/execution-budget.json
+  h_ebf760dd6df25b 6-8
+  s_b5109270d578a5::t_461ffec15c376c 1-5,9-12
+.gitignore
+  h_ebf760dd6df25b 37
+src/main/resources/prompts/supported-actions.json
+  s_b5109270d578a5::t_165ab177cfddfc 26
+src/main/java/com/tuncode/springai/application/config/PromptTokenEstimator.java
+  h_ebf760dd6df25b 13,21
+  s_b5109270d578a5::t_bea3b6079596e3 26
+  s_b5109270d578a5::t_2f7ad5203fb9c7 1-12,14-20,22-25,27-70
+src/main/java/com/tuncode/springai/application/service/AiChatService.java
+  h_ebf760dd6df25b 50
+  s_b5109270d578a5::t_dd221cad5329a5 48-49,57,59,61
+  s_b5109270d578a5::t_94113c8fa088e7 53
+  s_b5109270d578a5::t_61afe7455c076f 9,42
+  s_b5109270d578a5::t_3eccfe1c55bac9 3-4,6,16-17,23,26-27,30,36,38,41,43,46-47,51-52,54-55,58,60
+  s_b5109270d578a5::t_1bada49892ae37 7
+src/main/java/com/tuncode/springai/application/model/ExecutionBudget.java
+  s_b5109270d578a5::t_2f7ad5203fb9c7 1-5,7-11,14-38,40-47,49,52-71,73-90,93-104,106-116,118-140,142-196
+  h_ebf760dd6df25b 6,12-13,39,48,50-51,72,91-92,105,117,141
+src/main/java/com/tuncode/springai/application/model/AiPolicyDefinition.java
+  s_b5109270d578a5::t_165ab177cfddfc 32
+src/main/java/com/tuncode/springai/application/config/AiConfig.java
+  s_b5109270d578a5::t_3eccfe1c55bac9 3-5,21-24,39-42,48-49,59-62
+  s_b5109270d578a5::t_d63c64231367fb 33-38
+src/main/java/com/tuncode/springai/application/tools/GuardedToolCallback.java
+  s_b5109270d578a5::t_5c446c6fa98982 1-2,4,7-8,12-14,16-17,19-20,22-24,30,33-34,39-45,47-50,52-55,60-63,67-68,71-72,82-83
+  s_b5109270d578a5::t_61afe7455c076f 3,5,15,25,29,31-32,46,51,56-59,64-66,69-70,73-81
+  s_b5109270d578a5::t_20856bf76e9a6a 11,27-28
+  h_ebf760dd6df25b 6,10,18,21,26,35-38
+  s_b5109270d578a5::t_9ccd12b31c6c50 9
+src/main/java/com/tuncode/springai/application/config/ExecutionBudgetPolicy.java
+  s_b5109270d578a5::t_461ffec15c376c 1-43
+src/main/java/com/tuncode/springai/application/advisor/AuditAdvisor.java
+  h_ebf760dd6df25b 18-19
+  s_b5109270d578a5::t_f6bea630c2e5da 1-17,20-21,23-25,27-28,30-32,34-42
+  s_b5109270d578a5::t_fe9e80b30e4984 22,26,29,33
+src/main/java/com/tuncode/springai/application/advisor/AdvisorOrder.java
+  h_ebf760dd6df25b 1-14
+src/main/java/com/tuncode/springai/application/exception/ExecutionBudgetExceededException.java
+  s_b5109270d578a5::t_461ffec15c376c 1-17
+src/main/java/com/tuncode/springai/application/model/ExecutionBudgetDefinition.java
+  h_ebf760dd6df25b 6
+  s_b5109270d578a5::t_461ffec15c376c 1-5,7-39
+src/main/java/com/tuncode/springai/application/config/ToolExecutionConfig.java
+  s_b5109270d578a5::t_5c446c6fa98982 1-18
+src/main/java/com/tuncode/springai/application/advisor/ModelBudgetAdvisor.java
+  s_b5109270d578a5::t_ab2466d7cc8571 55-58
+  s_b5109270d578a5::t_2f7ad5203fb9c7 1-26,29-38,41-54,59-75
+  h_ebf760dd6df25b 27-28
+  s_b5109270d578a5::t_8f93508f09352e 39-40
+src/main/java/com/tuncode/springai/application/tools/LawsuitDynamicToolCallingTools.java
+  s_b5109270d578a5::t_48e24d33900e36 3,9,73-74,77-88
+src/main/java/com/tuncode/springai/application/model/enums/EnumBudgetViolation.java
+  h_ebf760dd6df25b 3-5,7,9-10
+  s_b5109270d578a5::t_461ffec15c376c 1-2,6,8,11-22
+src/main/java/com/tuncode/springai/application/advisor/InputGuardrailAdvisor.java
+  s_b5109270d578a5::t_165ab177cfddfc 1-33,39-56,59-62,64-66,68-70,72-74,76,78-94
+  s_b5109270d578a5::t_0181188c861d20 67
+  s_b5109270d578a5::t_e49489d2927103 71,75
+  h_ebf760dd6df25b 34-38
+  s_b5109270d578a5::t_bd48d5b171de30 57-58
+  s_b5109270d578a5::t_c5d7a6753b61c0 63
+  s_b5109270d578a5::t_de1ff01ec38e27 77
+src/main/resources/application.yaml
+  s_b5109270d578a5::t_86b26ea8c1b920 13-17,26-30,46-49
+src/main/java/com/tuncode/springai/application/config/PromptGuardRail.java
+  h_ebf760dd6df25b 3,23,25,29-31,35
+  s_b5109270d578a5::t_34575b00e7dea4 28
+  s_b5109270d578a5::t_d06b44d96e59d5 47,56
+src/main/resources/prompts/lawsuit-assistant.st
+  s_b5109270d578a5::t_9435c2631de966 88-105
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.5",
+  "base_commit_sha": "fe67400c419382059eaa9c8de60b4d46a49660a4",
+  "prompts": {},
+  "humans": {
+    "h_ebf760dd6df25b": {
+      "author": "caksuna <caksuna@innova.com.tr>"
+    }
+  },
+  "sessions": {
+    "s_b5109270d578a5": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "795acb10-bf9f-4640-817b-2d0762ea849c",
+        "model": "claude-sonnet-5-5"
+      },
+      "human_author": "caksuna <caksuna@innova.com.tr>"
+    }
+  }
+}

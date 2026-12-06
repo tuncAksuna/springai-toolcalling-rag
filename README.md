@@ -22,6 +22,21 @@ anlayıp PostgreSQL'deki dava kayıtlarını **tool calling** ile sorgular. Silm
   yasaklanan eylemler ayrı ayrı çıkarılır.
 - **Deterministik guardrail politikası:** LLM sadece etiket üretir. İzin ver / reddet kararını Java'daki
   `GuardRailPolicy` verir. Sınıflandırma geçersizse istek durdurulur (fail-closed).
+- **Advisor zinciri:** Guardrail ve bütçe kontrolleri Spring AI advisor'ları olarak çalışır: `InputGuardrailAdvisor`
+  (+100), `AuditAdvisor` (+150), `ToolCallingAdvisor` (Spring AI, +300), `ModelBudgetAdvisor` (+400). Sıra `getOrder()`
+  ile belirlenir. `InputGuardrailAdvisor` yalnızca ana client'ta kayıtlıdır, aksi halde sınıflandırma kendini çağırırdı.
+- **Execution Budget:** Her kullanıcı isteği için yeni bir `ExecutionBudget` oluşur ve şunları sınırlar: model çağrısı
+  sayısı, tool çağrısı sayısı, toplam kayıt, toplam token, çıktı token'ı ve süre. Limitler `execution-budget.json`
+  dosyasındadır. İhlal kalıcıdır (sticky): bir kez aşılınca sonraki model ve tool çağrıları da engellenir.
+- **Token bütçesi:** Model çağrısından önce girdi token'ı JTokkit ile tahmin edilir, bütçeden yer ayrılır ve çıktı
+  limiti
+  dinamik ayarlanır. Cevap gelince sağlayıcının bildirdiği gerçek usage ile uzlaştırılır. Usage gelmezse istek
+  reddedilir.
+- **Tool Execution Interception:** `GuardedToolCallback` her `ToolCallback`'i sarar. Tool çağrısını merkezi olarak
+  sayar,
+  ToolContext'te bütçe yoksa çalıştırmaz (fail-closed), süreyi kontrol eder ve içerik loglamadan audit yazar.
+  Yetkilendirme
+  için boş bir `authorize()` noktası vardır. Kayıt rezervasyonu tool'a özgü olduğu için tool içinde kalır.
 - **Dışarıdan yönetilen prompt ve politikalar:** System prompt'lar `.st` dosyalarında, alanlar, eylemler, örnekler ve
   limitler JSON dosyalarındadır. Dosyalar eksik veya geçersizse uygulama açılışta hata verir (fail-fast).
 
@@ -29,24 +44,35 @@ anlayıp PostgreSQL'deki dava kayıtlarını **tool calling** ile sorgular. Silm
 
 ```
 Kullanıcı isteği
-   -> Intent Classifier (LLM, tool yok)
-   -> GuardRailPolicy (Java, izin / ret)
-        -> Ret: sabit cevap döner, asıl model hiç çağrılmaz
-        -> İzin: Tool Calling LLM -> search_lawsuits -> Specification -> PostgreSQL
+   -> AiChatService: istek başına yeni ExecutionBudget
+   -> InputGuardrailAdvisor
+        -> Intent Classifier (LLM #1, tool yok, ModelBudgetAdvisor'dan geçer)
+        -> GuardRailPolicy (Java, izin / ret)
+             -> Ret: sabit cevap döner, asıl model hiç çağrılmaz
+   -> AuditAdvisor -> ToolCallingAdvisor -> ModelBudgetAdvisor
+        -> Ana model (LLM #2): token tahmini, rezervasyon, çıktı limiti, usage uzlaştırma
+        -> GuardedToolCallback (sayma, bütçe, audit) -> search_lawsuits
+        -> Specification -> PostgreSQL
+   -> returnDirect: sonuç doğrudan döner, ek model çağrısı yapılmaz
 ```
 
 ### Mimari görseller
 
-| Görsel | Açıklama |
-|---|---|
-| `docs/basic-tool-calling-arch.png` | Prompt + tool, tool çağrısı, veritabanı sorgusu, tool cevabı, nihai cevap |
-| `docs/intent-classification-arch.png` | Sınıflandırma, allowed? kararı, ret veya tool calling |
-| `docs/guardrail-arch.png` | Hedef guardrail katmanları (input, tool execution, output) |
-| `docs/guardrail-advisor-chain.png` | Hedef advisor zinciri (InputGuardrail, Audit, ToolCalling, ModelBudget) |
+| Görsel                                | Açıklama                                                                  |
+|---------------------------------------|---------------------------------------------------------------------------|
+| `docs/basic-tool-calling-arch.png`    | Prompt + tool, tool çağrısı, veritabanı sorgusu, tool cevabı, nihai cevap |
+| `docs/intent-classification-arch.png` | Sınıflandırma, allowed? kararı, ret veya tool calling                     |
+| `docs/guardrail-arch.png`             | Hedef guardrail katmanları (input, tool execution, output)                |
+| `docs/guardrail-advisor-chain.png`    | Advisor zinciri (InputGuardrail, Audit, ToolCalling, ModelBudget)         |
 
-> **Durum:** Input guardrail (intent classification + policy) çalışıyor. `guardrail-arch.png` içindeki *Tool Execution
-> Guardrail* ve *Output Guardrail* ile `guardrail-advisor-chain.png` içindeki advisor zinciri **hedef mimaridir**,
-> henüz uygulanmadı. Şu an guardrail `AiChatService` içinden çağrılıyor.
+> **Durum:** Input guardrail, advisor zinciri, Execution Budget (model, tool, kayıt, token, süre) ve merkezi tool
+> interception çalışıyor. `guardrail-arch.png` içindeki *Output Guardrail* ile yetkilendirme ve tenant izolasyonu henüz
+> uygulanmadı. Görseller hedef mimariyi gösterir, güncel akış yukarıdaki şemadır.
+>
+> **Bilinen sınırlar:** Token tahmini yaklaşıktır. Süre kontrolü cooperative'dir, devam eden HTTP/JDBC işlemini iptal
+> etmez.
+> Sağlayıcı SDK yeniden denemeleri sayılmaz. Var olmayan tool adı veya ayrıştırılamayan argüman `GuardedToolCallback`'e
+> ulaşmadan hata verir ve sayılmaz. Birim testleri şu an repoda yok.
 
 ### İşlenen konular
 
@@ -142,7 +168,7 @@ Content-Type: application/json
 }
 ```
 
-Cevap `response` alanında metin olarak döner.
+Cevap `response` alanında metin olarak döner. Guardrail veya bütçe ihlalinde bu alanda ihlale ait sabit bir mesaj gelir.
 
 Hazır istekler için `docs/Spring AI.postman_collection.json` dosyasını Postman'e import edin. Üç grup içerir:
 **Basic Tool Calling**, **Dynamic Tool Calling** ve **Guardrail Test**.
@@ -166,10 +192,13 @@ Hazır istekler için `docs/Spring AI.postman_collection.json` dosyasını Postm
 src/main/java/com/tuncode/springai
 ├── api              REST controller ve istek modelleri
 ├── application
-│   ├── config       AiConfig, PromptGuardRail, GuardRailPolicy, PromptPolicyRegistry
+│   ├── advisor      InputGuardrail, Audit, ModelBudget advisor'ları ve AdvisorOrder
+│   ├── config       AiConfig, PromptGuardRail, GuardRailPolicy, PromptPolicyRegistry,
+│   │                ExecutionBudgetPolicy, PromptTokenEstimator, ToolExecutionConfig
+│   ├── exception    ExecutionBudgetExceededException
 │   ├── service      AiChatService ve dava servisleri
-│   ├── tools        @Tool sınıfları (basic ve dynamic)
-│   └── model        DTO, enum ve kayıtlar
+│   ├── tools        @Tool sınıfları ve GuardedToolCallback
+│   └── model        DTO, enum, kayıtlar ve ExecutionBudget
 └── infrastructure   JPA entity, repository, Specification, adapter
 
 src/main/resources

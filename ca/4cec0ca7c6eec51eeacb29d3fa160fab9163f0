@@ -1,0 +1,27 @@
+README.en.md
+  s_b5109270d578a5::t_60789891a9647e 1-66,68-124,126-185,187-214
+  h_ebf760dd6df25b 67,125,186
+README.md
+  s_b5109270d578a5::t_0a1c8d20913dc5 3-4
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.5",
+  "base_commit_sha": "ca4cec0ca7c6eec51eeacb29d3fa160fab9163f0",
+  "prompts": {},
+  "humans": {
+    "h_ebf760dd6df25b": {
+      "author": "caksuna <caksuna@innova.com.tr>"
+    }
+  },
+  "sessions": {
+    "s_b5109270d578a5": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "795acb10-bf9f-4640-817b-2d0762ea849c",
+        "model": "claude-sonnet-5-5"
+      },
+      "human_author": "caksuna <caksuna@innova.com.tr>"
+    }
+  }
+}

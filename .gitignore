@@ -34,3 +34,4 @@ build/
 
 src/main/resources/environment-variables.properties
 /docs/implementations.txt
+/CLAUDE.md

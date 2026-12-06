@@ -10,6 +10,11 @@ spring:
   config:
     import: optional:classpath:environment-variables.properties
 
+  http:
+    clients:
+      connect-timeout: 5s
+      read-timeout: 20s
+
   threads:
     virtual:
       enabled: true
@@ -18,6 +23,11 @@ spring:
     model:
       chat: openai
       embedding: openai
+    retry:
+      max-attempts: 2
+      backoff:
+        initial-interval: 1s
+        max-interval: 3s
     openai:
       api-key: ${OPENAI_API_KEY}
       chat:
@@ -33,6 +43,10 @@ spring:
     properties:
       hibernate:
         format_sql: true
+      jakarta:
+        persistence:
+          query:
+            timeout: 5000
 
   datasource:
     driver-class-name: org.postgresql.Driver

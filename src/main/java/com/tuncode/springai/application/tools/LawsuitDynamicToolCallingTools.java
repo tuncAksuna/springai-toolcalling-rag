@@ -1,10 +1,12 @@
 package com.tuncode.springai.application.tools;
 
+import com.tuncode.springai.application.model.ExecutionBudget;
 import com.tuncode.springai.application.model.LawsuitSearchRequest;
 import com.tuncode.springai.application.model.LawsuitSearchResult;
 import com.tuncode.springai.application.service.port.in.LawsuitChatDynamicToolService;
 import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
+import org.springframework.ai.chat.model.ToolContext;
 import org.springframework.ai.tool.annotation.Tool;
 import org.springframework.ai.tool.annotation.ToolParam;
 import org.springframework.stereotype.Component;
@@ -68,9 +70,21 @@ public class LawsuitDynamicToolCallingTools {
                     Structured lawsuit search request containing
                     filters, logical operator, sorting
                     and pagination parameters.
-                    """) LawsuitSearchRequest request
+                    """) LawsuitSearchRequest request,
+            ToolContext toolContext // injected by Spring AI, not part of the LLM-visible JSON schema
     ) {
         log.info("Dynamic lawsuit search invoked: {}", request);
-        return lawsuitChatDynamicToolService.search(request);
+        ExecutionBudget budget = ExecutionBudget.resolve(toolContext.getContext());
+        int reserved = request.size(); // same normalized value the service uses (default 20, max 50)
+        budget.reserveRecords(reserved); // rejected before any DB query if the total record limit would be exceeded
+        LawsuitSearchResult result;
+        try {
+            result = lawsuitChatDynamicToolService.search(request);
+        } catch (RuntimeException exception) {
+            budget.releaseRecords(reserved);
+            throw exception;
+        }
+        budget.completeRecords(reserved, result.content().size());
+        return result;
     }
 }

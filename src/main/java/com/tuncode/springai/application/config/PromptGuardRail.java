@@ -1,5 +1,6 @@
 package com.tuncode.springai.application.config;
 
+import com.tuncode.springai.application.model.ExecutionBudget;
 import com.tuncode.springai.application.model.IntentClassification;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.ai.chat.client.ChatClient;
@@ -19,26 +20,23 @@ public class PromptGuardRail {
         this.registry = registry;
     }
 
-    public IntentClassification classify(String prompt) {
+    public IntentClassification classify(String prompt, ExecutionBudget budget) {
         validatePrompt(prompt);
+
         long startTime = System.nanoTime();
         try {
-            /*
-             LLM called to classify the user prompt with "intent-classifier.st" file.
-             Ex: "userPrompt": "Davaları silme, sadece listele."
-             LLM returns: "intent": ["LAWSUIT_SEARCH"], "prohibitedActions": ["DELETE"], "requestedActions": ["SEARCH"]
-             */
+            // GOES TO LLM via intentChatClient
+            // Ex: "userPrompt": "Davaları silme, sadece listele."
+            // COMES FROM LLM: JSON that .entity(...) converts into IntentClassification. ("intent": ["LAWSUIT_SEARCH"], "prohibitedActions": ["DELETE"], "requestedActions": ["SEARCH"])
+
             IntentClassification classification = intentChatClient
                     .prompt()
                     .messages(new UserMessage(prompt))
+                    .advisors(advisor -> advisor.param(ExecutionBudget.CONTEXT_KEY, budget))
                     .call()
                     .entity(IntentClassification.class);
             validateClassification(classification);
-            log.info("Intent classified. Intent: {}, " + "Requested actions: {}, " + "Prohibited actions: {}, "
-                            + "Requested record count: {}", classification.intent(), classification.requestedActions(),
-                    classification.prohibitedActions(), classification.requestedRecordCount());
             return classification;
-
         } finally {
             long durationMs = (System.nanoTime() - startTime) / 1_000_000;
             log.info("Intent classification duration: {} ms", durationMs);
@@ -46,8 +44,7 @@ public class PromptGuardRail {
     }
 
     private void validatePrompt(String prompt) {
-        if (prompt == null || prompt.isBlank())
-            throw new IllegalArgumentException("Prompt cannot be empty.");
+        if (prompt == null || prompt.isBlank()) throw new IllegalArgumentException("Prompt cannot be empty.");
 
         int maxPromptLength = registry.getPolicy().maxPromptLength();
 
@@ -56,8 +53,7 @@ public class PromptGuardRail {
     }
 
     private void validateClassification(IntentClassification classification) {
-        if (classification == null)
-            throw new IllegalStateException("Intent classifier returned an empty response.");
+        if (classification == null) throw new IllegalStateException("Intent classifier returned an empty response.");
 
         if (classification.intent() == null)
             throw new IllegalStateException("Intent classifier returned an invalid intent.");

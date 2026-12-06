@@ -23,5 +23,5 @@
   ],
   "maxRecordCount": 50,
   "defaultPageSize": 20,
-  "maxPromptLength": 100
+  "maxPromptLength": 4000
 }

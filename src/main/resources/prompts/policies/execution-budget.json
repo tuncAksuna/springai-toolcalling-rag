@@ -1,0 +1,12 @@
+{
+  "version": "1.1.0",
+  "maxModelCalls": 5,
+  "maxToolCalls": 3,
+  "maxTotalRecords": 50,
+  "maxTotalTokens": 15000,
+  "maxOutputTokens": 2000,
+  "timeoutSeconds": 3000,
+  "minOutputTokens": 256,
+  "tokenSafetyMargin": 500,
+  "tokenEncoding": "o200k_base"
+}

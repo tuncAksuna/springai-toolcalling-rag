@@ -1,5 +1,8 @@
 package com.tuncode.springai.application.config;
 
+import com.tuncode.springai.application.advisor.AuditAdvisor;
+import com.tuncode.springai.application.advisor.InputGuardrailAdvisor;
+import com.tuncode.springai.application.advisor.ModelBudgetAdvisor;
 import org.springframework.ai.chat.client.ChatClient;
 import org.springframework.ai.chat.prompt.ChatOptions;
 import org.springframework.beans.factory.annotation.Value;
@@ -15,6 +18,10 @@ public class AiConfig {
     @Primary
     public ChatClient lawsuitChatClient(ChatClient.Builder builder,
                                         PromptPolicyRegistry registry,
+                                        ExecutionBudgetPolicy budgetPolicy,
+                                        InputGuardrailAdvisor inputGuardrailAdvisor,
+                                        AuditAdvisor auditAdvisor,
+                                        ModelBudgetAdvisor modelBudgetAdvisor,
                                         @Value("classpath:prompts/lawsuit-assistant.st") Resource systemPrompt
     ) {
         return builder.clone()
@@ -23,13 +30,23 @@ public class AiConfig {
                         .param("supportedFields", registry.getSupportedFields())
                         .param("supportedActions", registry.getSupportedActions())
                         .param("maxRecordCount", registry.getPolicy().maxRecordCount())
-                        .param("defaultPageSize", registry.getPolicy().defaultPageSize()))
-                .defaultOptions(ChatOptions.builder().temperature(0.1))
+                        .param("defaultPageSize", registry.getPolicy().defaultPageSize())
+                        .param("maxModelCalls", budgetPolicy.getDefinition().maxModelCalls())
+                        .param("maxToolCalls", budgetPolicy.getDefinition().maxToolCalls())
+                        .param("maxTotalRecords", budgetPolicy.getDefinition().maxTotalRecords())
+                        .param("maxTotalTokens", budgetPolicy.getDefinition().maxTotalTokens())
+                        .param("maxOutputTokens", budgetPolicy.getDefinition().maxOutputTokens()))
+                .defaultOptions(ChatOptions.builder()
+                        .temperature(0.1)
+                        .maxTokens(budgetPolicy.getDefinition().maxOutputTokens()))
+                .defaultAdvisors(inputGuardrailAdvisor, auditAdvisor, modelBudgetAdvisor)
                 .build();
     }
 
     @Bean("intentChatClient")
     public ChatClient intentChatClient(ChatClient.Builder builder, PromptPolicyRegistry registry,
+                                       ExecutionBudgetPolicy budgetPolicy,
+                                       ModelBudgetAdvisor modelBudgetAdvisor,
                                        @Value("classpath:prompts/intent-classifier.st") Resource systemPrompt
     ) {
         return builder.clone()
@@ -39,7 +56,10 @@ public class AiConfig {
                         .param("supportedActions", registry.getSupportedActions())
                         .param("classificationExamples", registry.getClassificationExamples())
                         .param("maxRecordCount", registry.getPolicy().maxRecordCount()))
-                .defaultOptions(ChatOptions.builder().temperature(0.0))
+                .defaultOptions(ChatOptions.builder()
+                        .temperature(0.0)
+                        .maxTokens(budgetPolicy.getDefinition().maxOutputTokens()))
+                .defaultAdvisors(modelBudgetAdvisor)
                 .build();
     }
 }

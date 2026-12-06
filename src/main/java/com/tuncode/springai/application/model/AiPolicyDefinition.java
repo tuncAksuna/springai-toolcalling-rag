@@ -29,7 +29,7 @@ public record AiPolicyDefinition(String version, Set<EnumRequestedAction> allowe
             throw new IllegalArgumentException("Invalid maximum record count.");
         if (defaultPageSize < 1 || defaultPageSize > maxRecordCount)
             throw new IllegalArgumentException("Invalid default page size.");
-        if (maxPromptLength < 1 || maxPromptLength > 100)
+        if (maxPromptLength < 1 || maxPromptLength > 4000)
             throw new IllegalArgumentException("Invalid maximum prompt length.");
 
     }

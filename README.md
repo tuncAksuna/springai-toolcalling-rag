@@ -1,5 +1,7 @@
 # Spring AI - Dava Asistanı
 
+Türkçe | [English](README.en.md)
+
 Spring AI ile yazılmış, öğrenme ve rehberlik amaçlı bir proje. Kullanıcı doğal dilde (Türkçe) soru yazar, LLM bu isteği
 anlayıp PostgreSQL'deki dava kayıtlarını **tool calling** ile sorgular. Silme, gizli veri isteme gibi istekler model
 çalışmadan önce **guardrail** ile engellenir.

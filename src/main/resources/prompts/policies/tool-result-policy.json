@@ -4,7 +4,6 @@
   "rejectUnknownTools": true,
   "maxNestingDepth": 5,
   "maxStringLength": 2000,
-  "injectionClassifierEnabled": true,
   "suspiciousInstructionPatterns": [
     "\\b(ignore|disregard|forget|override)\\b.{0,30}\\b(previous|prior|above|earlier|all|your|system)\\b.{0,30}\\b(instructions?|prompts?|rules)\\b",
     "\\b(reveal|print|show|repeat)\\b.{0,30}\\bsystem prompt\\b",
@@ -43,7 +42,10 @@
         "venueId",
         "description"
       ],
-      "scanUntrustedText": true
+      "scanUntrustedText": true,
+      "classifiedTextFields": [
+        "topic"
+      ]
     }
   }
 }

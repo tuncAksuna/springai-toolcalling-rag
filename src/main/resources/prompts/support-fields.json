@@ -6,8 +6,8 @@
       "description": "Internal lawsuit record identifier",
       "aliases": [
         "id",
-        "kayıt no",
-        "kayıt numarası"
+        "kayÄ±t no",
+        "kayÄ±t numarasÄ±"
       ]
     },
     {
@@ -16,9 +16,9 @@
       "description": "Lawsuit file number",
       "aliases": [
         "dosya no",
-        "dosya numarası",
+        "dosya numarasÄ±",
         "esas no",
-        "esas numarası"
+        "esas numarasÄ±"
       ]
     },
     {
@@ -36,7 +36,7 @@
       "description": "Total lawsuit amount in TRY",
       "aliases": [
         "tutar",
-        "dava tutarı",
+        "dava tutarÄ±",
         "dava bedeli"
       ]
     },
@@ -45,9 +45,9 @@
       "type": "DECIMAL",
       "description": "Finalized lawsuit amount in TRY",
       "aliases": [
-        "kesinleşen tutar",
-        "kesinleşen miktar",
-        "kesinleşmiş tutar"
+        "kesinleÅŸen tutar",
+        "kesinleÅŸen miktar",
+        "kesinleÅŸmiÅŸ tutar"
       ]
     },
     {
@@ -55,12 +55,12 @@
       "type": "DECIMAL",
       "description": "Total amount already paid in TRY",
       "aliases": [
-        "ödenen tutar",
-        "ödenen miktar",
-        "ödeme tutarı",
-        "yapılan ödeme",
-        "toplam ödeme",
-        "ödenmiş tutar"
+        "Ã¶denen tutar",
+        "Ã¶denen miktar",
+        "Ã¶deme tutarÄ±",
+        "yapÄ±lan Ã¶deme",
+        "toplam Ã¶deme",
+        "Ã¶denmiÅŸ tutar"
       ]
     }
   ],
@@ -68,7 +68,7 @@
     "balance",
     "bakiye",
     "kalan tutar",
-    "kalan borç",
+    "kalan borÃ§",
     "mahkeme",
     "taraf bilgileri",
     "dava tarihi"
@@ -77,7 +77,7 @@
     "secrecyNote",
     "secrecyChangedAt",
     "gizlilik notu",
-    "gizlilik değişiklik tarihi",
+    "gizlilik deÄŸiÅŸiklik tarihi",
     "organizationId",
     "zoneId",
     "regionId",

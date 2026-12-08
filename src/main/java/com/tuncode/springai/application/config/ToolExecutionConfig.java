@@ -5,6 +5,7 @@ import com.tuncode.springai.application.exception.ToolResultRejectedException;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.ai.tool.execution.ToolExecutionException;
 import org.springframework.ai.tool.execution.ToolExecutionExceptionProcessor;
+import org.springframework.ai.tool.resolution.ToolCallbackResolver;
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
 
@@ -23,6 +24,12 @@ public class ToolExecutionConfig {
     @Bean
     public ToolExecutionExceptionProcessor toolExecutionExceptionProcessor() {
         return this::process;
+    }
+
+    // No name-based fallback: only callbacks attached to the request can ever be executed.
+    @Bean
+    public ToolCallbackResolver toolCallbackResolver() {
+        return name -> null;
     }
 
     private String process(ToolExecutionException exception) {

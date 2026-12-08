@@ -1,8 +1,6 @@
 package com.tuncode.springai.application.config;
 
-import com.tuncode.springai.application.advisor.AuditAdvisor;
-import com.tuncode.springai.application.advisor.InputGuardrailAdvisor;
-import com.tuncode.springai.application.advisor.ModelBudgetAdvisor;
+import com.tuncode.springai.application.advisor.*;
 import org.springframework.ai.chat.client.ChatClient;
 import org.springframework.ai.chat.prompt.ChatOptions;
 import org.springframework.beans.factory.annotation.Value;
@@ -21,6 +19,8 @@ public class AiConfig {
                                         ExecutionBudgetPolicy budgetPolicy,
                                         InputGuardrailAdvisor inputGuardrailAdvisor,
                                         AuditAdvisor auditAdvisor,
+                                        OutputGuardrailAdvisor outputGuardrailAdvisor,
+                                        FinalGenerationAdvisor finalGenerationAdvisor,
                                         ModelBudgetAdvisor modelBudgetAdvisor,
                                         @Value("classpath:prompts/lawsuit-assistant.st") Resource systemPrompt
     ) {
@@ -39,7 +39,8 @@ public class AiConfig {
                 .defaultOptions(ChatOptions.builder()
                         .temperature(0.1)
                         .maxTokens(budgetPolicy.getDefinition().maxOutputTokens()))
-                .defaultAdvisors(inputGuardrailAdvisor, auditAdvisor, modelBudgetAdvisor)
+                .defaultAdvisors(inputGuardrailAdvisor, auditAdvisor, outputGuardrailAdvisor,
+                        finalGenerationAdvisor, modelBudgetAdvisor)
                 .build();
     }
 

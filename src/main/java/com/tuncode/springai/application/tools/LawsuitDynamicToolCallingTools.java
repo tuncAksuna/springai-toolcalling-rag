@@ -62,8 +62,7 @@ public class LawsuitDynamicToolCallingTools {
                     - Do not use this tool for database mutations.
                     - Do not use this tool to calculate aggregate sums.
                     - The tool supports flat AND or OR filters only.
-                    """,
-            returnDirect = true // Output Guardrail...
+                    """
     )
     public LawsuitSearchResult searchLawsuits(
             @ToolParam(description = """
@@ -73,7 +72,7 @@ public class LawsuitDynamicToolCallingTools {
                     """) LawsuitSearchRequest request,
             ToolContext toolContext // injected by Spring AI, not part of the LLM-visible JSON schema
     ) {
-        log.info("Dynamic lawsuit search invoked: {}", request);
+        log.info("Dynamic lawsuit search invoked. page={}, size={}", request.page(), request.size()); // no filter values
         ExecutionBudget budget = ExecutionBudget.resolve(toolContext.getContext());
         int reserved = request.size(); // same normalized value the service uses (default 20, max 50)
         budget.reserveRecords(reserved); // rejected before any DB query if the total record limit would be exceeded

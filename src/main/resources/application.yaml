@@ -10,11 +10,6 @@ spring:
   config:
     import: optional:classpath:environment-variables.properties
 
-  http:
-    clients:
-      connect-timeout: 5s
-      read-timeout: 20s
-
   threads:
     virtual:
       enabled: true
@@ -23,14 +18,31 @@ spring:
     model:
       chat: openai
       embedding: openai
-    retry:
-      max-attempts: 2
-      backoff:
-        initial-interval: 1s
-        max-interval: 3s
+    # Prompt, completion, tool argument and tool result content must never reach logs or traces.
+    chat:
+      observations:
+        log-prompt: false
+        log-completion: false
+        include-error-logging: false
+      client:
+        observations:
+          log-prompt: false
+          log-completion: false
+    tools:
+      observations:
+        include-content: false
+    vectorstore:
+      observations:
+        log-query-response: false
     openai:
       api-key: ${OPENAI_API_KEY}
+      # The OpenAI SDK has its own HTTP client: spring.http.clients.* and spring.ai.retry.* do not apply to it.
+      # Per attempt; ModelBudgetAdvisor lowers it to the time left in the request deadline.
+      timeout: 20s
+      max-retries: 0
       chat:
+        # Repeated here on purpose: only the chat level reaches the per-request options.
+        timeout: 20s
         model: ${OPENAI_MODEL}
         temperature: ${OPENAI_TEMPERATURE}
       embedding:
@@ -54,11 +66,16 @@ spring:
     username: ${SPRING_DATASOURCE_USERNAME}
     password: ${SPRING_DATASOURCE_PASSWORD}
 
+# Do not lower these levels: DEBUG/TRACE writes prompts, SQL parameter values and database error details.
 logging:
   level:
-    org.hibernate.SQL: DEBUG
-    org.hibernate.orm.jdbc.bind: TRACE
-    org.springframework.ai: DEBUG
+    org.hibernate.SQL: WARN
+    org.hibernate.orm.jdbc.bind: "OFF"
+    org.hibernate.orm.jdbc.extract: "OFF"
+    org.hibernate.orm.jdbc.error: "OFF"
+    org.hibernate.engine.jdbc.spi.SqlExceptionHelper: "OFF"
+    org.springframework.ai: INFO
+    com.openai: WARN
 
 management:
   endpoints:

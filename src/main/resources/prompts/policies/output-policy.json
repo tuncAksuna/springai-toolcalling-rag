@@ -1,0 +1,17 @@
+{
+  "version": "1.0.0",
+  "defaultAction": "BLOCK",
+  "maxOutputCharacters": 40000,
+  "maxOutputBytes": 65536,
+  "allowedResponseTypes": [
+    "SEARCH_RESULT",
+    "EMPTY_RESULT"
+  ],
+  "allowedDisplayFields": [
+    "FILE_NO",
+    "TOPIC",
+    "AMOUNT",
+    "FINALIZED_AMOUNT",
+    "PAID_AMOUNT"
+  ]
+}

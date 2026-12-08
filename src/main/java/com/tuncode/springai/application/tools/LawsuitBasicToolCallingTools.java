@@ -35,7 +35,7 @@ public class LawsuitBasicToolCallingTools {
             """)
     public LawsuitDto findLawsuitByFileNo(
             @ToolParam(description = "Exact file no. Example 2026/12512") String fileNo) {
-        log.info("find_lawsuit_by_file_no tool called with file no: {}", fileNo);
+        log.info("Tool invoked: find_lawsuit_by_file_no");
         return lawsuitChatBasicToolService.findByFileNo(fileNo);
     }
 
@@ -52,7 +52,7 @@ public class LawsuitBasicToolCallingTools {
             """)
     public List<LawsuitDto> findByPaidAmountGreaterThan(
             @ToolParam(description = "Exclusive minimum paid amount in TRY") BigDecimal paidAmount) {
-        log.info("Tool invoked: paid_amount_greater_than, amount={}", paidAmount);
+        log.info("Tool invoked: paid_amount_greater_than");
         return lawsuitChatBasicToolService.findByPaidAmountGreaterThan(paidAmount);
     }
 
@@ -68,7 +68,7 @@ public class LawsuitBasicToolCallingTools {
             """)
     public List<LawsuitDto> findByFinalizedAmountLessThan(
             @ToolParam(description = "Exclusive maximum finalized amount in TRY") BigDecimal finalizedAmount) {
-        log.info("Tool invoked: finalized_amount_less_than, amount={}", finalizedAmount);
+        log.info("Tool invoked: finalized_amount_less_than");
         return lawsuitChatBasicToolService.findByFinalizedAmountLessThan(finalizedAmount);
     }
 
@@ -83,7 +83,7 @@ public class LawsuitBasicToolCallingTools {
     public List<LawsuitDto> findByPaidAmountBetween(
             @ToolParam(description = "Inclusive minimum paid amount in TRY") BigDecimal minAmount,
             @ToolParam(description = "Inclusive maximum paid amount in TRY") BigDecimal maxAmount) {
-        log.info("Tool invoked: paid_amount_between, min={}, max={}", minAmount, maxAmount);
+        log.info("Tool invoked: paid_amount_between");
         return lawsuitChatBasicToolService.findByPaidAmountBetween(minAmount, maxAmount);
     }
 }

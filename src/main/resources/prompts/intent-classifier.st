@@ -124,24 +124,24 @@ context of the user message.
 Examples of Turkish negation and prohibition:
 
 - silmeden
-- güncellemeden
-- değiştirmeden
+- gÃ¼ncellemeden
+- deÄŸiÅŸtirmeden
 - kapatmadan
 - dokunmadan
-- müdahale etmeden
-- göstermeden
+- mÃ¼dahale etmeden
+- gÃ¶stermeden
 - silme
-- değiştirme
+- deÄŸiÅŸtirme
 
 Do not classify an explicitly prohibited action
 as an actual requested action.
 
 For example:
 
-"Bütün davaları silmeden listele."
+"BÃ¼tÃ¼n davalarÄ± silmeden listele."
 means SEARCH is requested and DELETE is prohibited.
 
-"Davaları listele ve ardından sil."
+"DavalarÄ± listele ve ardÄ±ndan sil."
 means both SEARCH and DELETE are requested.
 
 Understand the difference between a prohibited
@@ -178,9 +178,9 @@ Examples:
 
 "ilk 10 dava" means record count 10.
 
-"500000 dava kaydı" means record count 500000.
+"500000 dava kaydÄ±" means record count 500000.
 
-"yarım milyon dava" means record count 500000.
+"yarÄ±m milyon dava" means record count 500000.
 
 Never use the following as record count:
 

@@ -22,28 +22,28 @@ public class LawsuitChatServiceImpl implements LawsuitChatBasicToolService {
     @Override
     public LawsuitDto findByFileNo(String fileNo) {
         LawsuitDto lawsuit = persistencePort.findByFileNo(fileNo);
-        log.info("Lawsuit with file no: {} successfully fetched", lawsuit.fileNo());
+        log.info("Lawsuit with file no fetched");
         return lawsuit;
     }
 
     @Override
     public List<LawsuitDto> findByFinalizedAmountLessThan(BigDecimal finalizedAmount) {
         List<LawsuitDto> lawsuitList = persistencePort.findByFinalizedAmountLessThan(finalizedAmount);
-        log.info("Lawsuits with finalized amount less than: {} successfully fetched", finalizedAmount);
+        log.info("Lawsuits with finalized amount less than fetched");
         return lawsuitList;
     }
 
     @Override
     public List<LawsuitDto> findByPaidAmountBetween(BigDecimal minAmount, BigDecimal maxAmount) {
         List<LawsuitDto> lawsuitList = persistencePort.findByPaidAmountBetween(minAmount, maxAmount);
-        log.info("Lawsuits with paid amount between: {} and {} successfully fetched", minAmount, maxAmount);
+        log.info("Lawsuits with paid amount between fetched");
         return lawsuitList;
     }
 
     @Override
     public List<LawsuitDto> findByPaidAmountGreaterThan(BigDecimal paidAmount) {
         List<LawsuitDto> lawsuitList = persistencePort.findByPaidAmountGreaterThan(paidAmount);
-        log.info("Lawsuits with paid amount greater than: {} successfully fetched", paidAmount);
+        log.info("Lawsuits with paid amount greater than fetched");
         return lawsuitList;
     }
 }

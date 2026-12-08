@@ -13,7 +13,6 @@ public record ToolResultPolicyDefinition(
         boolean rejectUnknownTools,
         int maxNestingDepth,
         int maxStringLength,
-        boolean injectionClassifierEnabled,
         List<String> suspiciousInstructionPatterns,
         Map<String, ToolRule> tools
 ) {
@@ -42,7 +41,8 @@ public record ToolResultPolicyDefinition(
             Set<String> allowedRootFields,
             Set<String> allowedRecordFields,
             Set<String> restrictedFields,
-            boolean scanUntrustedText
+            boolean scanUntrustedText,
+            Set<String> classifiedTextFields
     ) {
 
         public ToolRule {
@@ -55,6 +55,9 @@ public record ToolResultPolicyDefinition(
             allowedRootFields = Set.copyOf(allowedRootFields);
             allowedRecordFields = Set.copyOf(allowedRecordFields);
             restrictedFields = Set.copyOf(restrictedFields);
+            require(classifiedTextFields != null && allowedRecordFields.containsAll(classifiedTextFields),
+                    "classifiedTextFields must be a list of allowed record fields");
+            classifiedTextFields = Set.copyOf(classifiedTextFields);
             for (String restricted : restrictedFields) {
                 require(!allowedRootFields.contains(restricted) && !allowedRecordFields.contains(restricted),
                         "field is both allowed and restricted: " + restricted);

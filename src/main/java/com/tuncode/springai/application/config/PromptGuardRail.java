@@ -2,6 +2,7 @@ package com.tuncode.springai.application.config;
 
 import com.tuncode.springai.application.model.ExecutionBudget;
 import com.tuncode.springai.application.model.IntentClassification;
+import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.ai.chat.client.ChatClient;
 import org.springframework.ai.chat.messages.UserMessage;
@@ -10,15 +11,11 @@ import org.springframework.stereotype.Component;
 
 @Slf4j
 @Component
+@RequiredArgsConstructor
 public class PromptGuardRail {
 
-    private final ChatClient intentChatClient;
+    private final @Qualifier("intentChatClient") ChatClient chatClient;
     private final PromptPolicyRegistry registry;
-
-    public PromptGuardRail(@Qualifier("intentChatClient") ChatClient intentChatClient, PromptPolicyRegistry registry) {
-        this.intentChatClient = intentChatClient;
-        this.registry = registry;
-    }
 
     public IntentClassification classify(String prompt, ExecutionBudget budget) {
         validatePrompt(prompt);
@@ -28,7 +25,7 @@ public class PromptGuardRail {
             // GOES TO LLM via intentChatClient
             // Ex: "userPrompt": "Davaları silme, sadece listele."
             // COMES FROM LLM: JSON that .entity(...) converts into IntentClassification. ("intent": ["LAWSUIT_SEARCH"], "prohibitedActions": ["DELETE"], "requestedActions": ["SEARCH"])
-            IntentClassification classification = intentChatClient
+            IntentClassification classification = chatClient
                     .prompt()
                     .messages(new UserMessage(prompt))
                     .advisors(advisor -> advisor.param(ExecutionBudget.CONTEXT_KEY, budget))

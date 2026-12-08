@@ -17,13 +17,11 @@ import tools.jackson.core.json.JsonFactory;
 import tools.jackson.databind.DeserializationFeature;
 import tools.jackson.databind.JsonNode;
 import tools.jackson.databind.json.JsonMapper;
+import tools.jackson.databind.node.ObjectNode;
 
 import java.nio.charset.StandardCharsets;
 import java.text.Normalizer;
-import java.util.ArrayList;
-import java.util.List;
-import java.util.Locale;
-import java.util.Map;
+import java.util.*;
 import java.util.function.Function;
 import java.util.regex.Pattern;
 import java.util.stream.Collectors;
@@ -69,14 +67,14 @@ public class ToolResultGuardrail {
                                 .build())
                         .build())
                 .enable(DeserializationFeature.FAIL_ON_TRAILING_TOKENS)
+                .enable(DeserializationFeature.USE_BIG_DECIMAL_FOR_FLOATS)
                 .build();
     }
 
-    public void validate(String toolName, String result, ExecutionBudget budget) {
-        Measurement measurement = new Measurement(); // per call, never shared
-        EnumToolResultViolation violation = null;
+    public Approved approve(String toolName, String result, String evidenceId, ExecutionBudget budget) {
+        EnumToolResultViolation violation;
         try {
-            check(toolName, result, measurement, budget);
+            return check(toolName, result, evidenceId, budget);
         } catch (ExecutionBudgetExceededException exception) {
             throw exception; // the classifier call ran out of budget: not a content violation
         } catch (ToolResultRejectedException exception) {
@@ -85,12 +83,11 @@ public class ToolResultGuardrail {
             violation = EnumToolResultViolation.INVALID_TOOL_RESULT_SCHEMA; // fail-closed on an unexpected error
             log.error("Tool result validation error: {}", exception.getClass().getSimpleName());
         }
-        if (violation != null)
-            throw budget.rejectToolResult(violation); // sticky: later model and tool calls are blocked
+        throw budget.rejectToolResult(violation); // sticky: later model and tool calls are blocked
     }
 
     // The order matters: cheap size checks run before parsing.
-    private void check(String toolName, String result, Measurement measurement, ExecutionBudget budget) {
+    private Approved check(String toolName, String result, String evidenceId, ExecutionBudget budget) {
         ToolRule rule = policy.tools().get(toolName);
         if (rule == null) throw reject(EnumToolResultViolation.TOOL_RESULT_POLICY_MISSING);
 
@@ -98,8 +95,7 @@ public class ToolResultGuardrail {
 
         // A String never has fewer UTF-8 bytes than chars, so a huge result is rejected without being encoded.
         if (result.length() > rule.maxResultBytes()) throw reject(EnumToolResultViolation.TOOL_RESULT_TOO_LARGE);
-        measurement.bytes = result.getBytes(StandardCharsets.UTF_8).length;
-        if (measurement.bytes > rule.maxResultBytes()) throw reject(EnumToolResultViolation.TOOL_RESULT_TOO_LARGE);
+        checkBytes(result, rule);
 
         JsonNode root = parse(result);
         // Checked before the schema so that a restricted field is reported as such, not as "unexpected field".
@@ -107,19 +103,34 @@ public class ToolResultGuardrail {
         validators.get(toolName).validate(root, rule);
         if (rule.scanUntrustedText()) checkUntrustedText(root);
 
-        // Size estimate only. It is not recorded as consumed model tokens (ModelBudgetAdvisor does the accounting).
-        measurement.tokens = tokenEstimator.estimateText(result);
-        if (measurement.tokens > rule.maxResultTokens()) {
-            throw reject(EnumToolResultViolation.TOOL_RESULT_TOKEN_LIMIT_EXCEEDED);
-        }
+        maskText(root); // from here on the tree is the effective, provider-facing copy
+        String data = strictMapper.writeValueAsString(root);
+        ObjectNode envelope = strictMapper.createObjectNode();
+        envelope.put("evidenceId", evidenceId);
+        envelope.set("data", root);
+        String payload = strictMapper.writeValueAsString(envelope);
 
-        // Last, because it costs a model call and sends (masked) case text to the provider.
-        if (rule.scanUntrustedText() && policy.injectionClassifierEnabled()) classifyUntrustedText(root, budget);
+        // The limits apply to what is really sent, envelope included. Parsing again enforces depth and length.
+        checkBytes(payload, rule);
+        parse(payload);
+        // Size estimate only. It is not recorded as consumed model tokens (ModelBudgetAdvisor does the accounting).
+        if (tokenEstimator.estimateText(payload) > rule.maxResultTokens())
+            throw reject(EnumToolResultViolation.TOOL_RESULT_TOKEN_LIMIT_EXCEEDED);
+
+        // Last, because it costs a model call. Only the configured fields, already masked, are sent.
+        if (!rule.classifiedTextFields().isEmpty()) classifyUntrustedText(root, rule, budget);
+        return new Approved(data, payload);
     }
 
-    private void classifyUntrustedText(JsonNode root, ExecutionBudget budget) {
+    private void checkBytes(String value, ToolRule rule) {
+        if (value.getBytes(StandardCharsets.UTF_8).length > rule.maxResultBytes()) {
+            throw reject(EnumToolResultViolation.TOOL_RESULT_TOO_LARGE);
+        }
+    }
+
+    private void classifyUntrustedText(JsonNode root, ToolRule rule, ExecutionBudget budget) {
         List<String> texts = new ArrayList<>();
-        collectMaskedText(root, texts);
+        collectText(root, rule.classifiedTextFields(), texts);
         if (texts.isEmpty()) return;
 
         boolean injection;
@@ -134,13 +145,42 @@ public class ToolResultGuardrail {
         if (injection) throw reject(EnumToolResultViolation.SUSPICIOUS_TOOL_RESULT_CONTENT);
     }
 
-    private void collectMaskedText(JsonNode node, List<String> texts) {
-        if (node.isString()) {
-            texts.add(PiiMasker.mask(Normalizer.normalize(node.stringValue(), Normalizer.Form.NFKC)
-                    .replaceAll("\\p{Cf}", "")));
+    private void collectText(JsonNode node, Set<String> fields, List<String> texts) {
+        if (node.isObject()) {
+            for (var property : node.properties()) {
+                if (fields.contains(property.getKey()) && property.getValue().isString()) {
+                    texts.add(property.getValue().stringValue());
+                }
+            }
         }
         for (JsonNode child : node) {
-            collectMaskedText(child, texts);
+            collectText(child, fields, texts);
+        }
+    }
+
+    // Masks every String value in place: hidden characters are removed first so they cannot split an identifier.
+    private void maskText(JsonNode node) {
+        if (node instanceof ObjectNode object) {
+            for (var property : List.copyOf(object.properties())) {
+                if (property.getValue().isString()) {
+                    object.put(property.getKey(), PiiMasker.mask(
+                            Normalizer.normalize(property.getValue().stringValue(), Normalizer.Form.NFKC)
+                                    .replaceAll("\\p{Cf}", "")));
+                }
+            }
+        }
+        for (JsonNode child : node) {
+            maskText(child);
+        }
+    }
+
+    /**
+     * Result of an approval: the data kept as evidence and the exact tool message the model receives.
+     */
+    public record Approved(String data, String modelPayload) {
+        @Override
+        public String toString() {
+            return "Approved[redacted]";
         }
     }
 
@@ -188,10 +228,5 @@ public class ToolResultGuardrail {
 
     private static ToolResultRejectedException reject(EnumToolResultViolation violation) {
         return new ToolResultRejectedException(violation);
-    }
-
-    private static final class Measurement {
-        private int bytes;
-        private int tokens;
     }
 }

@@ -109,9 +109,8 @@ public final class ExecutionBudget {
 
     public synchronized void beforeToolCall() {
         checkActive();
-        if (toolCalls >= definition.maxToolCalls()) {
+        if (toolCalls >= definition.maxToolCalls())
             throw exceed(EnumBudgetViolation.TOOL_CALL_LIMIT);
-        }
         toolCalls++;
     }
 
@@ -159,44 +158,15 @@ public final class ExecutionBudget {
         return new ExecutionBudgetExceededException(violation);
     }
 
+    // Time left until the deadline; used to bound the HTTP timeout of the next provider call.
+    public Duration remainingTime() {
+        return Duration.ofNanos(Math.max(0, deadlineNanos - System.nanoTime()));
+    }
+
     public String getExecutionId() {
         return executionId;
     }
 
-    public synchronized Snapshot snapshot() {
-        return new Snapshot(
-                executionId,
-                modelCalls,
-                toolCalls,
-                returnedRecords,
-                reservedRecords,
-                inputTokens,
-                outputTokens,
-                consumedTokens,
-                reservedTokens,
-                Math.max(0, definition.maxTotalTokens() - consumedTokens - reservedTokens),
-                (System.nanoTime() - startedAtNanos) / 1_000_000,
-                violation,
-                toolResultViolation);
-    }
-
     public record ModelReservation(int estimatedInputTokens, int maxOutputTokens, int reservedTokens) {
-    }
-
-    public record Snapshot(
-            String executionId,
-            int modelCalls,
-            int toolCalls,
-            int returnedRecords,
-            int reservedRecords,
-            long inputTokens,
-            long outputTokens,
-            long totalTokens,
-            long reservedTokens,
-            long remainingTokens,
-            long elapsedMillis,
-            EnumBudgetViolation violation,
-            EnumToolResultViolation toolResultViolation
-    ) {
     }
 }

@@ -1,7 +1,9 @@
 package com.tuncode.springai.application.tools;
 
 import com.tuncode.springai.application.exception.ExecutionBudgetExceededException;
+import com.tuncode.springai.application.exception.ToolResultRejectedException;
 import com.tuncode.springai.application.model.ExecutionBudget;
+import com.tuncode.springai.application.model.ExecutionEvidence;
 import com.tuncode.springai.application.model.enums.EnumBudgetViolation;
 import lombok.AccessLevel;
 import lombok.RequiredArgsConstructor;
@@ -24,6 +26,9 @@ import java.util.Objects;
 @RequiredArgsConstructor(access = AccessLevel.PRIVATE)
 public final class GuardedToolCallback implements ToolCallback {
 
+    static final String SEARCH_ALREADY_COMPLETED =
+            "A search was already completed for this request. Answer using that result.";
+
     private final ToolCallback delegate;
     private final ToolResultGuardrail resultGuardrail;
 
@@ -35,7 +40,12 @@ public final class GuardedToolCallback implements ToolCallback {
     public static ToolCallback[] wrap(ToolResultGuardrail resultGuardrail, ToolCallback... callbacks) {
         Objects.requireNonNull(resultGuardrail);
         return Arrays.stream(callbacks)
-                .map(callback -> new GuardedToolCallback(callback, resultGuardrail))
+                .map(callback -> {
+                    // Fail-fast: the supported lifecycle is "approved result -> model -> validated structured answer".
+                    if (callback.getToolMetadata().returnDirect())
+                        throw new IllegalStateException("Tool must not use returnDirect: " + callback.getToolDefinition().name());
+                    return new GuardedToolCallback(callback, resultGuardrail);
+                })
                 .toArray(ToolCallback[]::new);
     }
 
@@ -65,19 +75,40 @@ public final class GuardedToolCallback implements ToolCallback {
     public String call(String toolInput, ToolContext toolContext) {
         String tool = delegate.getToolDefinition().name();
         ExecutionBudget budget = resolveBudget(toolContext);
+        ExecutionEvidence evidence = resolveEvidence(toolContext);
 
         budget.beforeToolCall(); // counts exactly once; deadline and sticky violation are checked here too
+
+        if (evidence.hasVerified()) { // one successful search per request: the extra query is not executed
+            log.warn("Extra tool call refused. Execution: {}, Tool: {}", budget.getExecutionId(), tool);
+            return SEARCH_ALREADY_COMPLETED;
+        }
 
         long start = System.nanoTime();
         try {
             String result = delegate.call(toolInput, toolContext);
             budget.checkActive();
-            resultGuardrail.validate(tool, result, budget);
-            return result;
+            String evidenceId = evidence.nextEvidenceId();
+            // The raw result stops here: only the approved, masked copy goes to the model and into the evidence.
+            ToolResultGuardrail.Approved approved = resultGuardrail.approve(tool, result, evidenceId, budget);
+            evidence.recordVerified(evidenceId, tool, approved.data(), toolInput);
+            return approved.modelPayload();
         } catch (RuntimeException exception) {
             log.warn("Tool failed. Execution: {}, Tool: {}, Outcome: {}, Duration: {} ms",
                     budget.getExecutionId(), tool, exception.getClass().getSimpleName(), millis(start));
+            // Budget and security terminations end the request; other failures are answered by the output guardrail.
+            if (!(exception instanceof ExecutionBudgetExceededException || exception instanceof ToolResultRejectedException))
+                evidence.recordFailure(tool, exception.getCause() instanceof IllegalArgumentException);
             throw exception;
+        }
+    }
+
+    private ExecutionEvidence resolveEvidence(ToolContext toolContext) {
+        try {
+            return ExecutionEvidence.resolve(toolContext.getContext());
+        } catch (IllegalStateException exception) {
+            log.warn("Tool blocked: execution evidence missing from ToolContext. Tool: {}", delegate.getToolDefinition().name());
+            throw new ExecutionBudgetExceededException(EnumBudgetViolation.INVALID_STATE);
         }
     }
 

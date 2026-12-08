@@ -72,14 +72,6 @@ public class ToolResultGuardrail {
                 .build();
     }
 
-    private static String canonical(String fieldName) {
-        return fieldName.replace("_", "").toLowerCase(Locale.ROOT);
-    }
-
-    private static ToolResultRejectedException reject(EnumToolResultViolation violation) {
-        return new ToolResultRejectedException(violation);
-    }
-
     public void validate(String toolName, String result, ExecutionBudget budget) {
         Measurement measurement = new Measurement(); // per call, never shared
         EnumToolResultViolation violation = null;
@@ -188,6 +180,14 @@ public class ToolResultGuardrail {
         for (JsonNode child : node) {
             checkUntrustedText(child);
         }
+    }
+
+    private static String canonical(String fieldName) {
+        return fieldName.replace("_", "").toLowerCase(Locale.ROOT);
+    }
+
+    private static ToolResultRejectedException reject(EnumToolResultViolation violation) {
+        return new ToolResultRejectedException(violation);
     }
 
     private static final class Measurement {

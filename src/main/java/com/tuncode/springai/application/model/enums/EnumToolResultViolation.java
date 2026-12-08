@@ -21,7 +21,7 @@ public enum EnumToolResultViolation {
             Sorgu sonucu izin verilen token sınırını aştığı için gösterilemiyor.
             Lütfen daha az kayıt isteyin veya filtreyi daraltın."""),
 
-    INVALID_TOOL_RESULT_JSON("Sorgu sonucu okunamadığı için gösterilemiyor."),
+    INVALID_TOOL_RESULT_JSON("Sorgu sonucu okunamadığı için gösterilemiyor. Geçersiz Format..."),
     INVALID_TOOL_RESULT_SCHEMA("Sorgu sonucu beklenen yapıda olmadığı için gösterilemiyor."),
     RESTRICTED_TOOL_RESULT_FIELD("Sorgu sonucu erişime kapalı bilgi içerdiği için gösterilemiyor."),
     SUSPICIOUS_TOOL_RESULT_CONTENT("Sorgu sonucu güvenlik kontrolünden geçemediği için gösterilemiyor."),

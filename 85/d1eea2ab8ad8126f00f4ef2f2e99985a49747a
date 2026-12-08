@@ -1,0 +1,94 @@
+src/main/java/com/tuncode/springai/application/service/AiChatService.java
+  s_b5109270d578a5::t_0dbf7b6e82caa2 5
+  s_b5109270d578a5::t_6764f2c0e89161 44-46
+  s_b5109270d578a5::t_cda2799d11a44c 53,55
+  s_b5109270d578a5::t_7ab68340e2dbf3 11
+  s_b5109270d578a5::t_806fe550b45361 56
+  s_b5109270d578a5::t_86e59f66fa58ea 38
+  h_ebf760dd6df25b 12,21-22,25
+  s_b5109270d578a5::t_930a3ee091979a 28
+src/main/java/com/tuncode/springai/application/config/InjectionClassifier.java
+  s_b5109270d578a5::t_dcf5847fb93572 1-4,6-14,16-17,19-20,22-39
+  h_ebf760dd6df25b 5,15,18,21
+src/main/java/com/tuncode/springai/application/config/ToolResultPolicy.java
+  s_b5109270d578a5::t_5b46168faef820 1-31
+src/main/java/com/tuncode/springai/application/config/AiConfig.java
+  s_b5109270d578a5::t_3a78889eb29655 46-61
+src/main/java/com/tuncode/springai/application/tools/LawsuitSearchResultValidator.java
+  s_b5109270d578a5::t_0d15b3b4761c05 1-27,29-34,36-38,40-42,48-94
+  h_ebf760dd6df25b 28,35,39,43-47
+src/main/java/com/tuncode/springai/application/model/ExecutionBudget.java
+  s_b5109270d578a5::t_55349925890c2f 4,6,35,144-149,179-180,198-199
+  h_ebf760dd6df25b 152-154,158
+src/main/java/com/tuncode/springai/application/config/PromptTokenEstimator.java
+  s_b5109270d578a5::t_99e618a65add9a 67-71
+src/main/java/com/tuncode/springai/application/model/enums/EnumToolResultViolation.java
+  s_b5109270d578a5::t_583ceb785c4514 1-2,6,8,11,31
+  s_b5109270d578a5::t_6ebe1b0518b496 13-14,24-30
+  h_ebf760dd6df25b 3-5,7,9-10,12,15-23
+lombok.config
+  h_ebf760dd6df25b 1-2
+src/main/java/com/tuncode/springai/application/tools/PiiMasker.java
+  h_ebf760dd6df25b 34-36
+  s_b5109270d578a5::t_33910f2d61be36 1-33,37-38
+src/main/java/com/tuncode/springai/application/exception/ToolResultRejectedException.java
+  s_b5109270d578a5::t_d5722bc7bdfcec 17
+  s_b5109270d578a5::t_01b49c6e8d7ff0 1-13,18-19
+  s_b5109270d578a5::t_054b21896125da 14-16
+src/main/java/com/tuncode/springai/application/tools/ToolResultSchemaValidator.java
+  s_b5109270d578a5::t_94ea567c0bf8fa 1-18
+src/main/resources/prompts/injection-classifier.st
+  s_b5109270d578a5::t_99ce59c82f1cfd 1-19
+src/main/java/com/tuncode/springai/application/tools/ToolResultGuardrail.java
+  h_ebf760dd6df25b 78-82
+  s_b5109270d578a5::t_a18c026359054e 101
+  s_b5109270d578a5::t_387a2870d98086 87-89
+  s_b5109270d578a5::t_5f6b4051792699 1-2,4-5,7-22,24-31,34-43,45-47,51-77,83-86,90-100,102-122,153-197
+  s_b5109270d578a5::t_737423f34da366 123-152
+  s_b5109270d578a5::t_ab1247d941e4d4 23
+  s_b5109270d578a5::t_329f0ac2ee26b4 44,48-50
+  s_b5109270d578a5::t_88016544eef3f3 32-33
+  s_b5109270d578a5::t_92218a03412420 3,6
+src/main/java/com/tuncode/springai/application/tools/GuardedToolCallback.java
+  s_b5109270d578a5::t_236abc0df55c0b 18
+  s_b5109270d578a5::t_a2cd7e8448ebda 75
+  s_b5109270d578a5::t_d0374c6a5fe0c4 6
+  h_ebf760dd6df25b 9,46,52,58,60
+  s_b5109270d578a5::t_4738e8d5ca76d7 24,28,31-32,35-39
+src/main/java/com/tuncode/springai/application/model/InjectionClassification.java
+  s_b5109270d578a5::t_a33ffcdf28cdb7 1-8
+src/main/java/com/tuncode/springai/application/config/GuardRailPolicy.java
+  h_ebf760dd6df25b 39
+src/main/java/com/tuncode/springai/application/config/ToolExecutionConfig.java
+  s_b5109270d578a5::t_eb6168838f8637 4-6,11,15-22,25-36
+src/main/resources/prompts/policies/tool-result-policy.json
+  h_ebf760dd6df25b 7
+  s_b5109270d578a5::t_0a7ede3bd1073f 1-6,8-49
+src/main/java/com/tuncode/springai/application/model/ToolResultPolicyDefinition.java
+  s_b5109270d578a5::t_ee6825d41facfd 16
+  s_b5109270d578a5::t_2a917a55ca6eab 1-15,17-33,38-64
+  h_ebf760dd6df25b 34-37
+src/main/resources/data/tool-result-guardrail-test-datas.csv
+  h_ebf760dd6df25b 1-42
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.5",
+  "base_commit_sha": "85d1eea2ab8ad8126f00f4ef2f2e99985a49747a",
+  "prompts": {},
+  "humans": {
+    "h_ebf760dd6df25b": {
+      "author": "caksuna <caksuna@innova.com.tr>"
+    }
+  },
+  "sessions": {
+    "s_b5109270d578a5": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "795acb10-bf9f-4640-817b-2d0762ea849c",
+        "model": "claude-sonnet-5-5"
+      },
+      "human_author": "caksuna <caksuna@innova.com.tr>"
+    }
+  }
+}

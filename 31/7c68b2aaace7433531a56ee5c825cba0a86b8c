@@ -1,0 +1,138 @@
+src/main/java/com/tuncode/springai/application/tools/LawsuitBasicToolCallingTools.java
+  s_b5109270d578a5::t_25743b5f7612fe 38,55,71,86
+src/main/java/com/tuncode/springai/application/advisor/FinalGenerationAdvisor.java
+  s_b5109270d578a5::t_f612b32f2bbac8 1-2,4,6-7,9-12,14-18,21-25,27-53,77-83
+  h_ebf760dd6df25b 8,13
+  s_b5109270d578a5::t_25743b5f7612fe 3,5,19-20,26,54-76
+src/main/java/com/tuncode/springai/application/model/enums/EnumDisplayField.java
+  s_b5109270d578a5::t_f612b32f2bbac8 16-20,22,24
+  s_b5109270d578a5::t_1576682fef95e5 1-15,21,23,25-26
+src/main/resources/prompts/lawsuit-assistant.st
+  h_ebf760dd6df25b 106-138
+  s_b5109270d578a5::t_25743b5f7612fe 45,87,101,139-152
+src/main/resources/prompts/intent-classifier.st
+  s_b5109270d578a5::t_25743b5f7612fe 127-128,131-132,134,141,144,181,183
+src/main/resources/prompts/support-fields.json
+  s_b5109270d578a5::t_25743b5f7612fe 9-10,19,21,39,48-50,58-63,71,80
+src/main/java/com/tuncode/springai/application/model/enums/EnumAnswerType.java
+  s_b5109270d578a5::t_1576682fef95e5 1-6
+src/main/resources/prompts/policies/execution-budget.json
+  s_b5109270d578a5::t_f612b32f2bbac8 2,6-7
+  h_ebf760dd6df25b 8
+src/main/java/com/tuncode/springai/application/service/GroundednessValidator.java
+  s_b5109270d578a5::t_f612b32f2bbac8 4,11,14-18,21-25,28-30,36-37,40-43,45-63,66-69,71-73,80-82,87-89,95-96,98-99,101-110,113-195
+  s_b5109270d578a5::t_1576682fef95e5 1-3,5-10,12-13,19-20,26-27,31-35,38-39,44,64-65,83,90-94,97,100,111-112,196-197
+  h_ebf760dd6df25b 70,74-79,84-86
+src/main/java/com/tuncode/springai/application/model/ExecutionEvidence.java
+  s_b5109270d578a5::t_1576682fef95e5 1-2,5-13,15-28,32-33,42,49-58,60,62-65,67-72
+  s_b5109270d578a5::t_08140214c64e81 59,61,66
+  h_ebf760dd6df25b 3-4,14,38,41
+  s_b5109270d578a5::t_15c4a0dfe0da96 29-31,34-37,39-40,43-48
+src/main/java/com/tuncode/springai/application/config/AiConfig.java
+  h_ebf760dd6df25b 3
+  s_b5109270d578a5::t_ba172158fd3010 22
+  s_b5109270d578a5::t_f612b32f2bbac8 23,42-43
+src/main/resources/prompts/policies/tool-result-policy.json
+  s_b5109270d578a5::t_f612b32f2bbac8 45-48
+README.md
+  s_b5109270d578a5::t_ab4aa9a770df9e 90-91,139-159
+  s_b5109270d578a5::t_cfdba666b8765f 42,46,87,102-103,106,112-119,123-125,136,255-256,258,274-278,280-283,325-327,329
+  s_b5109270d578a5::t_7c64e608d23bb8 14-15,29-30,45,59-60,63-68,93-98,104-105,107-111,120-122,311-312,322
+  h_ebf760dd6df25b 279,308
+  s_b5109270d578a5::t_6bb6342f18ad46 284
+  s_b5109270d578a5::t_73e3564eea3b1f 307,309-310
+src/main/java/com/tuncode/springai/application/config/ToolExecutionConfig.java
+  s_b5109270d578a5::t_25743b5f7612fe 8,29-32
+  s_b5109270d578a5::t_621b71e1390c81 33-34
+src/main/java/com/tuncode/springai/application/model/enums/EnumOutputViolation.java
+  s_b5109270d578a5::t_f612b32f2bbac8 23-33
+  s_b5109270d578a5::t_1576682fef95e5 1-12,38-40
+  s_b5109270d578a5::t_2cbf678376438b 13-22,34
+  s_b5109270d578a5::t_9f543425c3e668 35-37
+src/main/java/com/tuncode/springai/application/model/ExecutionBudget.java
+  h_ebf760dd6df25b 112
+  s_b5109270d578a5::t_25743b5f7612fe 161-163
+  s_b5109270d578a5::t_76a13aeaaba8e1 166-167
+src/main/java/com/tuncode/springai/application/exception/OutputRejectedException.java
+  s_b5109270d578a5::t_1576682fef95e5 1-15
+src/main/java/com/tuncode/springai/application/model/OutputPolicyDefinition.java
+  s_b5109270d578a5::t_1576682fef95e5 1-32
+src/main/java/com/tuncode/springai/application/service/AiChatService.java
+  s_b5109270d578a5::t_25743b5f7612fe 5,61
+  s_b5109270d578a5::t_ba172158fd3010 9,35-36,41-43,45
+src/main/java/com/tuncode/springai/application/advisor/ModelBudgetAdvisor.java
+  s_b5109270d578a5::t_25743b5f7612fe 14,17-18,38,47,64,69-75
+  h_ebf760dd6df25b 51,56-58
+src/main/resources/prompts/classification-examples.json
+  s_b5109270d578a5::t_25743b5f7612fe 3,13,23,33,43,53,63,73,83,93,103,113,123,133,153
+src/main/resources/prompts/policies/output-policy.json
+  s_b5109270d578a5::t_1576682fef95e5 1-17
+src/main/java/com/tuncode/springai/application/service/LawsuitChatServiceImpl.java
+  s_b5109270d578a5::t_25743b5f7612fe 25,32,39,46
+src/main/java/com/tuncode/springai/application/model/AnswerPlan.java
+  s_b5109270d578a5::t_f612b32f2bbac8 8-9,13-15
+  s_b5109270d578a5::t_1576682fef95e5 1-7,10-12,16
+src/main/java/com/tuncode/springai/api/controller/ApiExceptionHandler.java
+  s_b5109270d578a5::t_4deeaa95bbf909 1-37
+src/main/java/com/tuncode/springai/application/service/AnswerRenderer.java
+  s_b5109270d578a5::t_f612b32f2bbac8 22-23,44
+  s_b5109270d578a5::t_1576682fef95e5 1-21,24-43,45-61
+src/main/java/com/tuncode/springai/application/advisor/AdvisorOrder.java
+  s_b5109270d578a5::t_f612b32f2bbac8 13
+src/main/java/com/tuncode/springai/application/tools/GuardedToolCallback.java
+  s_b5109270d578a5::t_f612b32f2bbac8 29-31,44-46,82-86,91-95,112
+  s_b5109270d578a5::t_ba172158fd3010 4,6,43,47-48,78,99-101,106-111
+  s_b5109270d578a5::t_e78cc9e9680f23 113-114
+src/main/java/com/tuncode/springai/application/tools/LawsuitDynamicToolCallingTools.java
+  s_b5109270d578a5::t_25743b5f7612fe 75
+  s_b5109270d578a5::t_f612b32f2bbac8 65
+src/main/java/com/tuncode/springai/application/model/ToolResultPolicyDefinition.java
+  h_ebf760dd6df25b 45
+  s_b5109270d578a5::t_f612b32f2bbac8 44,58-60
+src/main/java/com/tuncode/springai/application/tools/ToolResultGuardrail.java
+  s_b5109270d578a5::t_f612b32f2bbac8 20,70,74-75,77,86,90,98,106-115,117,120-128,131,133,148-170,173,179-182
+  h_ebf760dd6df25b 24,174-178
+  s_b5109270d578a5::t_e00dbefbc3ee84 183
+README.en.md
+  s_b5109270d578a5::t_cfdba666b8765f 45,106-107,110,116-123,127-129,140-141,259-260,263,281-285,287-290,332-334,336
+  h_ebf760dd6df25b 286,315
+  s_b5109270d578a5::t_ab4aa9a770df9e 93-94,143-144,146-163
+  s_b5109270d578a5::t_7c64e608d23bb8 17-18,32-33,49-50,63-64,67-72,96-101,108-109,111-115,124-126,318-319,329
+  s_b5109270d578a5::t_ba2abff7cc5564 142
+  s_b5109270d578a5::t_6a3428f3886f76 291
+  s_b5109270d578a5::t_be77d75e3ee17f 314,316-317
+src/main/resources/application.yaml
+  s_b5109270d578a5::t_25743b5f7612fe 21-36,39-42,69,72-78
+  s_b5109270d578a5::t_7daf8d9277eea0 44-45
+src/main/java/com/tuncode/springai/application/config/PromptGuardRail.java
+  h_ebf760dd6df25b 5,14,17,28
+src/main/java/com/tuncode/springai/application/config/GuardRailPolicy.java
+  h_ebf760dd6df25b 39-41
+src/main/java/com/tuncode/springai/application/config/OutputPolicy.java
+  s_b5109270d578a5::t_1576682fef95e5 1-26
+src/main/java/com/tuncode/springai/application/advisor/OutputGuardrailAdvisor.java
+  s_b5109270d578a5::t_1576682fef95e5 1-25,29-51,53,55-56,58,61-62,65-71,73-75,77-80,93-108
+  s_b5109270d578a5::t_f612b32f2bbac8 26-28,54,57,59-60,63-64,72,76,81-92
+  h_ebf760dd6df25b 52
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.5",
+  "base_commit_sha": "317c68b2aaace7433531a56ee5c825cba0a86b8c",
+  "prompts": {},
+  "humans": {
+    "h_ebf760dd6df25b": {
+      "author": "caksuna <caksuna@innova.com.tr>"
+    }
+  },
+  "sessions": {
+    "s_b5109270d578a5": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "795acb10-bf9f-4640-817b-2d0762ea849c",
+        "model": "claude-sonnet-5-5"
+      },
+      "human_author": "caksuna <caksuna@innova.com.tr>"
+    }
+  }
+}

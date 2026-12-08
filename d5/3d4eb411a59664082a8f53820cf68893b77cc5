@@ -1,0 +1,47 @@
+README.en.md
+  s_b5109270d578a5::t_e3ec6bca38ea8d 107-108
+  s_b5109270d578a5::t_91c8ac767d7135 45-46
+  s_b5109270d578a5::t_56fe14aab8786d 231-253,255-261
+  s_b5109270d578a5::t_bd18ad218810f7 270-272,274
+  s_b5109270d578a5::t_b1204dc9471c48 63-66,69-75,77-96
+  h_ebf760dd6df25b 76,109,254
+  s_b5109270d578a5::t_4e825a5a78a262 97
+README.md
+  s_b5109270d578a5::t_8868a35e41b9a3 60-63,66-73,75-81,83-93
+  s_b5109270d578a5::t_b6466f8f7b9346 226-248,250-256
+  s_b5109270d578a5::t_4ab90bed319c75 265-267,269
+  s_b5109270d578a5::t_5b16e9d1d117cc 104-105
+  s_b5109270d578a5::t_95f9ba69ba41f7 42-43
+  h_ebf760dd6df25b 74,82,106,249
+  s_b5109270d578a5::t_e04e0647ec27bc 94
+src/main/java/com/tuncode/springai/application/tools/ToolResultGuardrail.java
+  h_ebf760dd6df25b 188-190
+  s_b5109270d578a5::t_262741f52817b1 185-187,191-192
+src/main/java/com/tuncode/springai/application/model/enums/EnumToolResultViolation.java
+  h_ebf760dd6df25b 24
+"postman/Spring AI.postman_collection.json"
+  h_ebf760dd6df25b 107,165-200
+src/main/resources/data/tool-result-guardrail-test-datas.csv
+  h_ebf760dd6df25b 43-49
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.5",
+  "base_commit_sha": "d53d4eb411a59664082a8f53820cf68893b77cc5",
+  "prompts": {},
+  "humans": {
+    "h_ebf760dd6df25b": {
+      "author": "caksuna <caksuna@innova.com.tr>"
+    }
+  },
+  "sessions": {
+    "s_b5109270d578a5": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "795acb10-bf9f-4640-817b-2d0762ea849c",
+        "model": "claude-sonnet-5-5"
+      },
+      "human_author": "caksuna <caksuna@innova.com.tr>"
+    }
+  }
+}

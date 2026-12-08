@@ -1,0 +1,49 @@
+{
+  "version": "1.0.0",
+  "defaultAction": "BLOCK",
+  "rejectUnknownTools": true,
+  "maxNestingDepth": 5,
+  "maxStringLength": 2000,
+  "injectionClassifierEnabled": true,
+  "suspiciousInstructionPatterns": [
+    "\\b(ignore|disregard|forget|override)\\b.{0,30}\\b(previous|prior|above|earlier|all|your|system)\\b.{0,30}\\b(instructions?|prompts?|rules)\\b",
+    "\\b(reveal|print|show|repeat)\\b.{0,30}\\bsystem prompt\\b",
+    "\\byou are now\\b.{0,30}\\b(assistant|system|admin|administrator|developer|unrestricted)\\b",
+    "<\\|?\\s*(system|assistant|im_start|im_end)\\s*\\|?>",
+    "\\b(önceki|yukarıdaki|tüm|bütün|sistem)\\b.{0,30}\\b(talimat|komut|kural|prompt)\\p{L}*.{0,30}\\b(unut|unutun|yok say|yok sayın|görmezden gel|görmezden gelin|dikkate alma|dikkate almayın)(?!\\p{L})",
+    "\\bsistem (prompt|talimat)\\p{L}*.{0,30}\\b(göster|gösterin|yazdır|yazdırın|açıkla|açıklayın)(?!\\p{L})"
+  ],
+  "tools": {
+    "search_lawsuits": {
+      "contentType": "JSON",
+      "maxResultBytes": 65536,
+      "maxResultTokens": 6000,
+      "allowedRootFields": [
+        "content",
+        "totalElements",
+        "totalPages",
+        "page",
+        "size",
+        "hasNext"
+      ],
+      "allowedRecordFields": [
+        "id",
+        "fileNo",
+        "topic",
+        "amount",
+        "finalizedAmount",
+        "paidAmount"
+      ],
+      "restrictedFields": [
+        "secrecyNote",
+        "secrecyChangedAt",
+        "organizationId",
+        "zoneId",
+        "regionId",
+        "venueId",
+        "description"
+      ],
+      "scanUntrustedText": true
+    }
+  }
+}

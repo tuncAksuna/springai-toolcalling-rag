@@ -51,11 +51,6 @@ public class ModelBudgetAdvisor implements CallAdvisor {
         Integer total = usage == null ? null : usage.getTotalTokens();
         budget.completeModelCall(reservation, prompt, completion, total);
 
-        var snapshot = budget.snapshot();
-        log.info("Model call completed. Execution: {}, Call: {}, Estimated input: {}, Actual input: {}, "
-                        + "Actual output: {}, Output limit: {}, Remaining tokens: {}",
-                budget.getExecutionId(), snapshot.modelCalls(), estimatedInput, prompt, completion,
-                reservation.maxOutputTokens(), snapshot.remainingTokens());
         return response;
     }
 

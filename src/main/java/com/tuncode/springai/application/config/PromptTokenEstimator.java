@@ -64,6 +64,11 @@ public class PromptTokenEstimator {
         return (int) Math.min(Integer.MAX_VALUE, total);
     }
 
+    // Size estimate of a plain text (e.g. a tool result). Records nothing in any budget.
+    public int estimateText(String value) {
+        return text(value);
+    }
+
     private int text(Object value) {
         return value instanceof String s && !s.isEmpty() ? estimator.estimate(s) : 0;
     }

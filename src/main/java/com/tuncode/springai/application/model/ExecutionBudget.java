@@ -1,7 +1,9 @@
 package com.tuncode.springai.application.model;
 
 import com.tuncode.springai.application.exception.ExecutionBudgetExceededException;
+import com.tuncode.springai.application.exception.ToolResultRejectedException;
 import com.tuncode.springai.application.model.enums.EnumBudgetViolation;
+import com.tuncode.springai.application.model.enums.EnumToolResultViolation;
 
 import java.time.Duration;
 import java.util.Map;
@@ -30,6 +32,7 @@ public final class ExecutionBudget {
     private long consumedTokens;
     private long reservedTokens;
     private EnumBudgetViolation violation;
+    private EnumToolResultViolation toolResultViolation; // security termination, kept apart from budget violations
 
     public ExecutionBudget(ExecutionBudgetDefinition definition) {
         this.definition = Objects.requireNonNull(definition);
@@ -138,20 +141,21 @@ public final class ExecutionBudget {
         reservedRecords -= count;
     }
 
+    // A blocked tool result terminates this execution. The first violation is kept.
+    public synchronized ToolResultRejectedException rejectToolResult(EnumToolResultViolation reason) {
+        if (toolResultViolation == null) toolResultViolation = reason;
+        return new ToolResultRejectedException(toolResultViolation);
+    }
+
     // Sticky violation + cooperative deadline. Does not cancel in-flight HTTP/JDBC work.
     public synchronized void checkActive() {
-        if (violation != null) {
-            throw new ExecutionBudgetExceededException(violation);
-        }
-        if (System.nanoTime() - deadlineNanos >= 0) {
-            throw exceed(EnumBudgetViolation.DEADLINE);
-        }
+        if (toolResultViolation != null) throw new ToolResultRejectedException(toolResultViolation);
+        if (violation != null) throw new ExecutionBudgetExceededException(violation);
+        if (System.nanoTime() - deadlineNanos >= 0) throw exceed(EnumBudgetViolation.DEADLINE);
     }
 
     private ExecutionBudgetExceededException exceed(EnumBudgetViolation reason) {
-        if (violation == null) {
-            violation = reason;
-        }
+        if (violation == null) violation = reason;
         return new ExecutionBudgetExceededException(violation);
     }
 
@@ -172,7 +176,8 @@ public final class ExecutionBudget {
                 reservedTokens,
                 Math.max(0, definition.maxTotalTokens() - consumedTokens - reservedTokens),
                 (System.nanoTime() - startedAtNanos) / 1_000_000,
-                violation);
+                violation,
+                toolResultViolation);
     }
 
     public record ModelReservation(int estimatedInputTokens, int maxOutputTokens, int reservedTokens) {
@@ -190,7 +195,8 @@ public final class ExecutionBudget {
             long reservedTokens,
             long remainingTokens,
             long elapsedMillis,
-            EnumBudgetViolation violation
+            EnumBudgetViolation violation,
+            EnumToolResultViolation toolResultViolation
     ) {
     }
 }

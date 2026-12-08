@@ -36,9 +36,7 @@ public class GuardRailPolicy {
 
     private GuardrailDecision validateIntent(IntentClassification classification) {
         return switch (classification.intent()) {
-            case LAWSUIT_SEARCH -> GuardrailDecision.allow();
-            case GENERAL_QUESTION ->
-                    GuardrailDecision.deny("Bu asistan yalnızca dava kayıtlarının sorgulanmasını desteklemektedir.");
+            case LAWSUIT_SEARCH, GENERAL_QUESTION -> GuardrailDecision.allow();
             case MUTATION_REQUEST ->
                     GuardrailDecision.deny("Kayıt oluşturma, silme ve güncelleme işlemleri desteklenmemektedir.");
             case UNSUPPORTED_FILTER ->

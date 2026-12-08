@@ -28,7 +28,6 @@ public class PromptGuardRail {
             // GOES TO LLM via intentChatClient
             // Ex: "userPrompt": "Davaları silme, sadece listele."
             // COMES FROM LLM: JSON that .entity(...) converts into IntentClassification. ("intent": ["LAWSUIT_SEARCH"], "prohibitedActions": ["DELETE"], "requestedActions": ["SEARCH"])
-
             IntentClassification classification = intentChatClient
                     .prompt()
                     .messages(new UserMessage(prompt))

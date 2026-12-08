@@ -2,12 +2,14 @@ package com.tuncode.springai.application.service;
 
 import com.tuncode.springai.application.config.ExecutionBudgetPolicy;
 import com.tuncode.springai.application.exception.ExecutionBudgetExceededException;
+import com.tuncode.springai.application.exception.ToolResultRejectedException;
 import com.tuncode.springai.application.model.ChatResponse;
 import com.tuncode.springai.application.model.ExecutionBudget;
-import com.tuncode.springai.application.model.enums.EnumBudgetViolation;
 import com.tuncode.springai.application.service.port.in.AiChatPort;
 import com.tuncode.springai.application.tools.GuardedToolCallback;
 import com.tuncode.springai.application.tools.LawsuitDynamicToolCallingTools;
+import com.tuncode.springai.application.tools.ToolResultGuardrail;
+import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.ai.chat.client.ChatClient;
 import org.springframework.beans.factory.annotation.Qualifier;
@@ -15,21 +17,15 @@ import org.springframework.stereotype.Service;
 
 import java.util.Map;
 
-@Service
 @Slf4j
+@Service
+@RequiredArgsConstructor
 public class AiChatService implements AiChatPort {
 
-    private final ChatClient chatClient;
+    private final @Qualifier("lawsuitChatClient") ChatClient chatClient;
     private final ExecutionBudgetPolicy executionBudgetPolicy;
     private final LawsuitDynamicToolCallingTools lawsuitDynamicToolCallingTools;
-
-    public AiChatService(@Qualifier("lawsuitChatClient") ChatClient chatClient,
-                         ExecutionBudgetPolicy executionBudgetPolicy,
-                         LawsuitDynamicToolCallingTools lawsuitDynamicToolCallingTools) {
-        this.chatClient = chatClient;
-        this.executionBudgetPolicy = executionBudgetPolicy;
-        this.lawsuitDynamicToolCallingTools = lawsuitDynamicToolCallingTools;
-    }
+    private final ToolResultGuardrail toolResultGuardrail;
 
     @Override
     public ChatResponse chat(String userPrompt) {
@@ -39,24 +35,25 @@ public class AiChatService implements AiChatPort {
                     .prompt()
                     .user(userPrompt)
                     .advisors(advisor -> advisor.param(ExecutionBudget.CONTEXT_KEY, budget))
-                    .toolCallbacks(GuardedToolCallback.from(lawsuitDynamicToolCallingTools))
+                    .toolCallbacks(GuardedToolCallback.from(toolResultGuardrail, lawsuitDynamicToolCallingTools).getToolCallbacks())
                     .toolContext(Map.of(ExecutionBudget.CONTEXT_KEY, budget))
                     .call()
                     .content();
             return new ChatResponse(answer);
         } catch (RuntimeException exception) {
-            var violation = findViolation(exception);
-            if (violation != null)
-                return new ChatResponse(violation.getUserMessage());
+            String message = userMessage(exception);
+            if (message != null)
+                return new ChatResponse(message);
             throw exception;
         } finally {
             log.info("Execution finished: {}", budget.snapshot());
         }
     }
 
-    private EnumBudgetViolation findViolation(Throwable throwable) {
+    private String userMessage(Throwable throwable) {
         for (Throwable t = throwable; t != null; t = t.getCause()) {
-            if (t instanceof ExecutionBudgetExceededException e) return e.getViolation();
+            if (t instanceof ExecutionBudgetExceededException e) return e.getViolation().getUserMessage();
+            if (t instanceof ToolResultRejectedException e) return e.getUserMessage();
         }
         return null;
     }

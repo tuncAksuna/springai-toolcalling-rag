@@ -3,8 +3,10 @@ package com.tuncode.springai.application.tools;
 import com.tuncode.springai.application.exception.ExecutionBudgetExceededException;
 import com.tuncode.springai.application.model.ExecutionBudget;
 import com.tuncode.springai.application.model.enums.EnumBudgetViolation;
+import lombok.AccessLevel;
 import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
+import org.jetbrains.annotations.NotNull;
 import org.springframework.ai.chat.model.ToolContext;
 import org.springframework.ai.support.ToolCallbacks;
 import org.springframework.ai.tool.ToolCallback;
@@ -13,41 +15,49 @@ import org.springframework.ai.tool.definition.ToolDefinition;
 import org.springframework.ai.tool.metadata.ToolMetadata;
 
 import java.util.Arrays;
+import java.util.Objects;
 
 /**
  * Centralized cross-cutting tool execution rules, so individual tool methods do not repeat them.
  */
 @Slf4j
-@RequiredArgsConstructor
+@RequiredArgsConstructor(access = AccessLevel.PRIVATE)
 public final class GuardedToolCallback implements ToolCallback {
 
     private final ToolCallback delegate;
+    private final ToolResultGuardrail resultGuardrail;
 
     // Wraps every callback of the given tool objects (e.g. classes with {@code @Tool} methods).
-    public static ToolCallbackProvider from(Object... toolObjects) {
-        return ToolCallbackProvider.from(wrap(ToolCallbacks.from(toolObjects)));
+    public static ToolCallbackProvider from(ToolResultGuardrail resultGuardrail, Object... toolObjects) {
+        return ToolCallbackProvider.from(wrap(resultGuardrail, ToolCallbacks.from(toolObjects)));
     }
 
-    public static ToolCallback[] wrap(ToolCallback... callbacks) {
-        return Arrays.stream(callbacks).map(GuardedToolCallback::new).toArray(ToolCallback[]::new);
+    public static ToolCallback[] wrap(ToolResultGuardrail resultGuardrail, ToolCallback... callbacks) {
+        Objects.requireNonNull(resultGuardrail);
+        return Arrays.stream(callbacks)
+                .map(callback -> new GuardedToolCallback(callback, resultGuardrail))
+                .toArray(ToolCallback[]::new);
     }
 
     private static long millis(long startNanos) {
         return (System.nanoTime() - startNanos) / 1_000_000;
     }
 
+    @NotNull
     @Override
     public ToolDefinition getToolDefinition() {
         return delegate.getToolDefinition();
     }
 
+    @NotNull
     @Override
     public ToolMetadata getToolMetadata() {
         return delegate.getToolMetadata();
     }
 
+    @NotNull
     @Override
-    public String call(String toolInput) {
+    public String call(@NotNull String toolInput) {
         throw new ExecutionBudgetExceededException(EnumBudgetViolation.INVALID_STATE);
     }
 
@@ -62,8 +72,7 @@ public final class GuardedToolCallback implements ToolCallback {
         try {
             String result = delegate.call(toolInput, toolContext);
             budget.checkActive();
-            log.info("Tool executed. Execution: {}, Tool: {}, Outcome: SUCCESS, Duration: {} ms",
-                    budget.getExecutionId(), tool, millis(start));
+            resultGuardrail.validate(tool, result, budget);
             return result;
         } catch (RuntimeException exception) {
             log.warn("Tool failed. Execution: {}, Tool: {}, Outcome: {}, Duration: {} ms",

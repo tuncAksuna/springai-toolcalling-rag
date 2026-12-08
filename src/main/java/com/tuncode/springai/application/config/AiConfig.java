@@ -43,6 +43,22 @@ public class AiConfig {
                 .build();
     }
 
+    // No tools and no input guardrail: it only judges untrusted text.
+    @Bean("injectionChatClient")
+    public ChatClient injectionChatClient(ChatClient.Builder builder,
+                                          ExecutionBudgetPolicy budgetPolicy,
+                                          ModelBudgetAdvisor modelBudgetAdvisor,
+                                          @Value("classpath:prompts/injection-classifier.st") Resource systemPrompt
+    ) {
+        return builder.clone()
+                .defaultSystem(system -> system.text(systemPrompt))
+                .defaultOptions(ChatOptions.builder()
+                        .temperature(0.0)
+                        .maxTokens(budgetPolicy.getDefinition().maxOutputTokens()))
+                .defaultAdvisors(modelBudgetAdvisor)
+                .build();
+    }
+
     @Bean("intentChatClient")
     public ChatClient intentChatClient(ChatClient.Builder builder, PromptPolicyRegistry registry,
                                        ExecutionBudgetPolicy budgetPolicy,

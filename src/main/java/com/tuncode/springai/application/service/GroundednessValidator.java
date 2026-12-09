@@ -81,11 +81,13 @@ public class GroundednessValidator {
         return outputSchema;
     }
 
-    // the evidence data the renderer is allowed to show for this model response
+    /**
+     * COMPARISON OF THE LLM MODEL'S RESPONSE AND TOOL'S RESPONSE !!!
+     */
     //  "modelOutput" = the LLM's output
-    // "evidence" = the current data evidence to send to the LLM model for comparing with the LLM model output
+    // "evidence" = the current data to send to the LLM model for comparing with the LLM model output
     public LawsuitSearchResult validate(String modelOutput, ExecutionEvidence evidence) {
-        // COMES FROM LLM: modelOutput is the model's final answer. It is compared with what the model was sent.
+        // COMES FROM LLM: modelOutput is the model's final answer.
         AnswerPlan plan = parse(modelOutput);
 
         ExecutionEvidence.Entry entry = evidence.find(plan.evidenceId())

@@ -89,7 +89,7 @@ public final class GuardedToolCallback implements ToolCallback {
         try {
             String result = delegate.call(toolInput, toolContext);
             budget.checkActive();
-            String evidenceId = evidence.nextEvidenceId();
+            String evidenceId = evidence.generateId();
             // The raw result stops here: only the approved, masked copy goes to the model and into the evidence.
             ToolResultGuardrail.Approved approved = resultGuardrail.approve(tool, result, evidenceId, budget);
             evidence.recordVerified(evidenceId, tool, approved.data(), toolInput);

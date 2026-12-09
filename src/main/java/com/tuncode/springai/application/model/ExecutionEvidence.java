@@ -27,7 +27,7 @@ public class ExecutionEvidence {
     }
 
     // Issued by the backend before approval, so the id can be part of the payload the model sees.
-    public synchronized String nextEvidenceId() {
+    public synchronized String generateId() {
         return executionId + ":ev-" + (++sequence);
     }
 
@@ -40,7 +40,7 @@ public class ExecutionEvidence {
 
     // A failed call keeps no content and no exception text.
     public synchronized void recordFailure(String toolName, boolean invalidRequest) {
-        add(new Entry(nextEvidenceId(), toolName, invalidRequest ? Status.INVALID_REQUEST : Status.FAILED,
+        add(new Entry(generateId(), toolName, invalidRequest ? Status.INVALID_REQUEST : Status.FAILED,
                 null, null));
     }
 

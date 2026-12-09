@@ -54,6 +54,7 @@ public class OutputGuardrailAdvisor implements CallAdvisor {
         EnumOutputViolation violation;
         String answer;
         try {
+            // COMES FROM LLM: the final answer (strict JSON plan). It is validated, never returned as is.
             answer = answer(response.chatResponse(), evidence);
         } catch (OutputRejectedException exception) {
             violation = exception.getViolation();

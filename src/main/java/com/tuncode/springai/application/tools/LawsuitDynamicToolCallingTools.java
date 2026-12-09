@@ -72,6 +72,7 @@ public class LawsuitDynamicToolCallingTools {
                     """) LawsuitSearchRequest request,
             ToolContext toolContext // injected by Spring AI, not part of the LLM-visible JSON schema
     ) {
+        // COMES FROM LLM: `request` was produced by the model from the tool JSON schema; it is validated by the service.
         log.info("Dynamic lawsuit search invoked. page={}, size={}", request.page(), request.size()); // no filter values
         ExecutionBudget budget = ExecutionBudget.resolve(toolContext.getContext());
         int reserved = request.size(); // same normalized value the service uses (default 20, max 50)

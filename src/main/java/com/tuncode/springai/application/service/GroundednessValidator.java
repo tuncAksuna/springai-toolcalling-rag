@@ -85,6 +85,7 @@ public class GroundednessValidator {
     //  "modelOutput" = the LLM's output
     // "evidence" = the current data evidence to send to the LLM model for comparing with the LLM model output
     public LawsuitSearchResult validate(String modelOutput, ExecutionEvidence evidence) {
+        // COMES FROM LLM: modelOutput is the model's final answer. It is compared with what the model was sent.
         AnswerPlan plan = parse(modelOutput);
 
         ExecutionEvidence.Entry entry = evidence.find(plan.evidenceId())
@@ -92,6 +93,7 @@ public class GroundednessValidator {
         require(SEARCH_TOOL.equals(entry.toolName()), EnumOutputViolation.UNKNOWN_EVIDENCE_REFERENCE);
         require(entry.status() == ExecutionEvidence.Status.VERIFIED, EnumOutputViolation.MISSING_EVIDENCE);
 
+        // GOES TO LLM (earlier): this is a copy of the approved result that was sent to the model.
         // The approved (masked) result, i.e. exactly what the model received. Never the raw tool result.
         LawsuitSearchResult result = strictMapper.readValue(entry.result(), LawsuitSearchResult.class);
 

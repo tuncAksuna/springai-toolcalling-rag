@@ -35,6 +35,7 @@ public class AiChatService implements AiChatPort {
         ExecutionEvidence evidence =
                 new ExecutionEvidence(budget.getExecutionId(), executionBudgetPolicy.getDefinition().maxToolCalls());
         try {
+            // The user prompt GOES TO LLM only after the input guardrail allowed it (see InputGuardrailAdvisor).
             String answer = chatClient
                     .prompt()
                     .user(userPrompt)

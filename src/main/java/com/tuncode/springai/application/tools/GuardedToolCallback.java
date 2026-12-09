@@ -73,6 +73,7 @@ public final class GuardedToolCallback implements ToolCallback {
 
     @Override
     public String call(String toolInput, ToolContext toolContext) {
+        // COMES FROM LLM: toolInput is the JSON arguments the model proposed. Untrusted until the tool validates it.
         String tool = delegate.getToolDefinition().name();
         ExecutionBudget budget = resolveBudget(toolContext);
         ExecutionEvidence evidence = resolveEvidence(toolContext);
@@ -92,6 +93,7 @@ public final class GuardedToolCallback implements ToolCallback {
             // The raw result stops here: only the approved, masked copy goes to the model and into the evidence.
             ToolResultGuardrail.Approved approved = resultGuardrail.approve(tool, result, evidenceId, budget);
             evidence.recordVerified(evidenceId, tool, approved.data(), toolInput);
+            // GOES TO LLM: {evidenceId, data} (approved and masked) is sent to the model on the next turn.
             return approved.modelPayload();
         } catch (RuntimeException exception) {
             log.warn("Tool failed. Execution: {}, Tool: {}, Outcome: {}, Duration: {} ms",

@@ -51,6 +51,9 @@ public class FinalGenerationAdvisor implements CallAdvisor {
             builder.parallelToolCalls(false); // one search at a time
         }
         Prompt prompt = request.prompt().mutate().chatOptions(builder.build()).build();
+        // GOES TO LLM: turn 1 = system + user + tool definitions. Turn 2 = the same
+        // messages + the assistant tool call + the approved tool result, with NO tools and the answer JSON schema.
+        // COMES FROM LLM: turn 1 = a tool call proposal, turn 2 = the final answer JSON (or a refused tool call).
         ChatClientResponse response = chain.nextCall(request.mutate().prompt(prompt).build());
         enforceToolCalls(response, evidence.hasVerified() ? Set.of() : declaredTools(options));
         return response;

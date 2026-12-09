@@ -1,0 +1,18 @@
+src/main/java/com/tuncode/springai/application/tools/GuardedToolCallback.java
+  h_ebf760dd6df25b 92
+src/main/java/com/tuncode/springai/application/model/ExecutionEvidence.java
+  h_ebf760dd6df25b 30,43
+src/main/java/com/tuncode/springai/application/service/GroundednessValidator.java
+  h_ebf760dd6df25b 84-86,88,90
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.5",
+  "base_commit_sha": "1722464c0b2140fd98b295bb7a1ae455a77ecc83",
+  "prompts": {},
+  "humans": {
+    "h_ebf760dd6df25b": {
+      "author": "caksuna <caksuna@innova.com.tr>"
+    }
+  }
+}

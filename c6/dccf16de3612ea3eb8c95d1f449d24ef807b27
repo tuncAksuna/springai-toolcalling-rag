@@ -1,0 +1,35 @@
+src/main/java/com/tuncode/springai/application/tools/LawsuitDynamicToolCallingTools.java
+  s_b5109270d578a5::t_0dacf4e6995371 75
+src/main/java/com/tuncode/springai/application/advisor/FinalGenerationAdvisor.java
+  h_ebf760dd6df25b 54
+  s_b5109270d578a5::t_0dacf4e6995371 55-56
+src/main/java/com/tuncode/springai/application/tools/GuardedToolCallback.java
+  s_b5109270d578a5::t_0dacf4e6995371 76,96
+src/main/java/com/tuncode/springai/application/service/AiChatService.java
+  s_b5109270d578a5::t_0dacf4e6995371 38
+src/main/java/com/tuncode/springai/application/advisor/OutputGuardrailAdvisor.java
+  s_b5109270d578a5::t_0dacf4e6995371 57
+src/main/java/com/tuncode/springai/application/service/GroundednessValidator.java
+  s_b5109270d578a5::t_0dacf4e6995371 88,96
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.5",
+  "base_commit_sha": "c6dccf16de3612ea3eb8c95d1f449d24ef807b27",
+  "prompts": {},
+  "humans": {
+    "h_ebf760dd6df25b": {
+      "author": "caksuna <caksuna@innova.com.tr>"
+    }
+  },
+  "sessions": {
+    "s_b5109270d578a5": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "795acb10-bf9f-4640-817b-2d0762ea849c",
+        "model": "claude-sonnet-5-5"
+      },
+      "human_author": "caksuna <caksuna@innova.com.tr>"
+    }
+  }
+}

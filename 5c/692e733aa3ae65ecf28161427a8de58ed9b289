@@ -1,0 +1,338 @@
+src/main/java/com/tuncode/springai/application/model/enums/EnumInputViolation.java
+  s_e669542a0db4d3::t_ddae2892dd5ea6 1-13,15-23
+  s_e669542a0db4d3::t_29505c2a3a03fc 14
+promptfoo/provider.yaml
+  s_e669542a0db4d3::t_2e1fe588a30d7a 1-13
+environment-variables.txt
+  s_e669542a0db4d3::t_842de6867ee865 12-13
+src/main/java/com/tuncode/springai/application/util/QueryPlanChecks.java
+  s_e669542a0db4d3::t_69157a8c537f19 1-79
+src/main/java/com/tuncode/springai/application/model/IntentClassification.java
+  s_e669542a0db4d3::t_26032a466a6909 3,14
+src/main/java/com/tuncode/springai/application/config/SensitiveFieldGuard.java
+  s_e669542a0db4d3::t_8986dd7a8ff6aa 1-65
+docs/guard-interceptor.md
+  h_ebf760dd6df25b 6,29-36,45-52,57
+  s_e669542a0db4d3::t_5c08938749bf2e 1-5,7-28,37-44,53-56,58-65
+src/main/java/com/tuncode/springai/application/util/SecurityEventLogger.java
+  s_e669542a0db4d3::t_738a72a6bdc704 1-44
+src/main/java/com/tuncode/springai/application/advisor/InputGuardrailAdvisor.java
+  s_e669542a0db4d3::t_e3c328eee0ea05 70-75,78
+  s_e669542a0db4d3::t_7b199903ea5611 89
+  s_e669542a0db4d3::t_73c21c6492db48 108
+  s_e669542a0db4d3::t_a1e57afc24baca 94
+  h_ebf760dd6df25b 3,5,9,23
+  s_e669542a0db4d3::t_2f11476cb764a4 26-27
+  s_e669542a0db4d3::t_a537312e9f1709 6-8,11,25,28-29,35-37,41-43,53-54,57-67,90-91,97-102,105,111,114-119,122-123,127-131
+  s_e669542a0db4d3::t_78929b397b6c8b 10
+  s_e669542a0db4d3::t_9e88db65dac396 106-107
+  s_e669542a0db4d3::t_c948c36a5a782b 79-82,85,109-110
+  s_e669542a0db4d3::t_118245bc130a05 44
+  s_e669542a0db4d3::t_2710e1d330d079 132-133
+src/main/resources/prompts/policies/query-plan-policy.json
+  s_e669542a0db4d3::t_f466c5ce0a605a 1-10
+src/main/resources/prompts/lawsuit-assistant.st
+  s_e669542a0db4d3::t_91ae59bd1e7e15 113-127
+src/main/java/com/tuncode/springai/application/tools/LawsuitDynamicToolCallingTools.java
+  s_e669542a0db4d3::t_d57b3c69286aae 4
+  s_e669542a0db4d3::t_09021fc3503928 80-83,87
+  s_e669542a0db4d3::t_3e4bc008f94f4e 24
+src/main/java/com/tuncode/springai/application/model/enums/EnumInjectionSource.java
+  s_e669542a0db4d3::t_9a20f512d9d9fb 1-14
+src/main/resources/prompts/policies/tool-result-policy.json
+  s_e669542a0db4d3::t_41f69be1431981 2
+  s_e669542a0db4d3::t_f994ca76134346 40-43
+pom.xml
+  s_e669542a0db4d3::t_140d3c67dbcc24 68-74
+src/main/java/com/tuncode/springai/application/config/PromptInjectionPolicy.java
+  s_e669542a0db4d3::t_0127c18be87946 1-33
+src/main/java/com/tuncode/springai/api/model/request/ChatRequest.java
+  s_e669542a0db4d3::t_f600d77f12ae47 5
+README.en.md
+  s_e669542a0db4d3::t_ce91ce6f64763f 360-362
+  s_e669542a0db4d3::t_51a08494a62129 423-424
+  s_e669542a0db4d3::t_9b48a6b7104c9e 497
+  s_e669542a0db4d3::t_b4cbf44974aee8 280-281
+  s_e669542a0db4d3::t_d2488f87c03e01 113-117
+  s_e669542a0db4d3::t_91bcda73949a20 229-241
+  s_e669542a0db4d3::t_9ce36a4c0611c1 55-57,316-317
+  s_e669542a0db4d3::t_04e992dd3f74c6 149-157,159-201
+  s_e669542a0db4d3::t_33416a94726bd3 59,62,64-67,69-73
+  s_e669542a0db4d3::t_91e4ce56aad18e 303-306,308-315
+  s_e669542a0db4d3::t_894c5c894b9c16 357
+  s_e669542a0db4d3::t_18477bde5243af 220-222
+  s_e669542a0db4d3::t_8f0a972208914c 372
+  s_e669542a0db4d3::t_ed334a8d70d296 421
+  s_e669542a0db4d3::t_1d27d25301f7a9 422
+  s_e669542a0db4d3::t_88c9c77c0bb392 492-493
+  h_ebf760dd6df25b 158,307,365
+  s_e669542a0db4d3::t_0351f35a56496f 14-54,58,60-61,63,68,75-79
+  s_e669542a0db4d3::t_dbba2a989e560c 131-133
+  s_e669542a0db4d3::t_e3d8693e77ca49 74,364,366-371
+src/main/java/com/tuncode/springai/application/util/IdentifierChecksums.java
+  s_e669542a0db4d3::t_c341b7162762ce 1-53
+src/main/resources/prompts/classification-examples.json
+  s_e669542a0db4d3::t_20b845d78b5d93 9,20,31,42,53,64,75,86,97,108,119,130,141,152,163,174-177,180-266
+src/main/java/com/tuncode/springai/application/tools/PiiMasker.java
+  s_e669542a0db4d3::t_ed7e519a57a801 4-5
+  s_e669542a0db4d3::t_9317ab14cae4a5 17,19-21,23-24,30-31,37-39
+  s_e669542a0db4d3::t_25b974e78d7e06 44-54
+  s_e669542a0db4d3::t_e5b75a6decedb3 3,6-7,55
+  s_e669542a0db4d3::t_06ad8b93fc111d 12
+src/main/java/com/tuncode/springai/application/util/ProviderErrors.java
+  s_e669542a0db4d3::t_5b8a9b84ee96f5 1-19
+src/main/resources/data/indirect-and-advanced-indirect-prompt-injection-test-datas.sql
+  h_ebf760dd6df25b 1-135
+src/main/java/com/tuncode/springai/application/model/enums/EnumSuspiciousRecordAction.java
+  s_e669542a0db4d3::t_4588fa5bf41282 1-9
+src/main/java/com/tuncode/springai/application/util/ModelOptions.java
+  s_e669542a0db4d3::t_b72014761534b3 1-2,8,11,24-25
+  s_e669542a0db4d3::t_25a87ef4dbdd0a 3-4,6,10,12-13,16-17,19,22
+  h_ebf760dd6df25b 14-15
+  s_e669542a0db4d3::t_c80331a0b3251e 21
+  s_e669542a0db4d3::t_8e854f4d7c533f 5,7,9,18,20,23
+src/main/java/com/tuncode/springai/application/util/UnicodeText.java
+  s_e669542a0db4d3::t_07221c8f4011f1 1-131,134-165
+  s_e669542a0db4d3::t_11adb3cc41e3d4 132-133
+src/main/java/com/tuncode/springai/application/util/FieldConstraints.java
+  h_ebf760dd6df25b 16
+  s_e669542a0db4d3::t_2c702b95c5d286 1-15,17-83
+docs/guard-interceptor.drawio.html
+  h_ebf760dd6df25b 10-12
+  h_ebf760dd6df25b 1-9,13-14
+src/main/resources/prompts/policies/language-policy.json
+  s_e669542a0db4d3::t_251b0260ec11a2 1-34
+src/main/java/com/tuncode/springai/application/tools/ToolResultGuardrail.java
+  s_e669542a0db4d3::t_16eb3fdbec7ca8 7,10-12,14-15,32-33,44-45,50-52,54-55,77-84,86,89-91,100,104,106,118-119,124-125,127,160,181,183-184,218,235,238-240,252-256,262-263,266,268-269,271
+  s_e669542a0db4d3::t_b03d6373e648b4 105,121-122,126,128-132,134-150,157,161-175,177,180,182,185-187,189-192,194-196,199,202-212,215-216,220-227,229-234,264-265,267,270,272
+  h_ebf760dd6df25b 3
+  s_e669542a0db4d3::t_3868a0603fa7e7 123
+src/main/java/com/tuncode/springai/application/model/PromptInjectionPolicyDefinition.java
+  s_e669542a0db4d3::t_5fb3f76c9825ca 32-33
+  s_e669542a0db4d3::t_f0cce93b2636f3 1-31,34-79
+src/main/java/com/tuncode/springai/application/advisor/ModelBudgetAdvisor.java
+  s_e669542a0db4d3::t_b5730933848f97 73
+  s_e669542a0db4d3::t_63236abd0025ed 26
+  s_e669542a0db4d3::t_57e8ef58a0d80c 5
+  s_e669542a0db4d3::t_3bf8068c7936b4 77,79
+  s_e669542a0db4d3::t_8498059afcceca 72
+src/main/java/com/tuncode/springai/application/config/QueryPlanPolicy.java
+  s_e669542a0db4d3::t_0f3e89a33a3bf3 1-29
+src/main/java/com/tuncode/springai/application/model/InjectionScan.java
+  s_e669542a0db4d3::t_0c7f7330ee2cf2 1-21
+src/main/java/com/tuncode/springai/infrastructure/adapter/LawsuitCommandPortAdapter.java
+  s_e669542a0db4d3::t_5a49673c0d7054 8-9
+  s_e669542a0db4d3::t_c854ef73a3963a 29
+  s_e669542a0db4d3::t_7af6c80c981cf4 25
+src/main/java/com/tuncode/springai/application/model/ToolResultPolicyDefinition.java
+  s_e669542a0db4d3::t_ec97fe855b9b53 19
+  s_e669542a0db4d3::t_5d4931582299cb 43-46,50-57
+  s_e669542a0db4d3::t_a2d7821d08b40e 3-4
+promptfoo/README.md
+  s_e669542a0db4d3::t_84e582ae8a9495 1-6,14-37,40-76
+  s_e669542a0db4d3::t_9ce36a4c0611c1 38-39
+  h_ebf760dd6df25b 7-13
+src/main/java/com/tuncode/springai/application/config/InjectionClassifier.java
+  h_ebf760dd6df25b 12,35-36
+  s_e669542a0db4d3::t_5f61b3d2fcd42d 13,16,25-34,37-47,50,55
+docs/prompt-injection-report.md
+  s_e669542a0db4d3::t_84fe1633ba9e71 1-3,6-10,13-19,23-29,36,39-42,44-49,52-53,55-63,65-83,85-96,98-100,104-105,117-118,126-135,137-147,149-153,155,160-166,169-179,181-185,188-190,193-212,214-220,223-226,228-246,250-251,255-257,260-261,263-269,272-273,276-282,297-313,318-322,325-326,329-332,340-343,346-347
+  s_e669542a0db4d3::t_902b249f8e2815 50-51
+  s_e669542a0db4d3::t_b0d7b94497da01 258-259
+  s_e669542a0db4d3::t_93883ddc1fdcd7 101-103,106-112,116
+  s_e669542a0db4d3::t_0b3239d3102d31 327-328
+  s_e669542a0db4d3::t_071a8d13724788 270-271
+  h_ebf760dd6df25b 4-5,11-12,20-22,30-35,37-38,43,54,64,84,97,113-115,119-125,136,148,154,156-159,167-168,180,186-187,191-192,213,221-222,227,247-249,252-254,262,274-275,283-296,314-317,323-324,333-335,338-339,344-345
+  s_e669542a0db4d3::t_d4d0de70088683 336-337
+src/main/java/com/tuncode/springai/application/model/NormalizedText.java
+  s_e669542a0db4d3::t_a26c51b4e6734f 1-22
+src/main/java/com/tuncode/springai/application/tools/RecordQuarantine.java
+  s_e669542a0db4d3::t_c5a3d515fa9e01 1-43,48-75
+  h_ebf760dd6df25b 44-47
+promptfoo/generate-cases.js
+  s_e669542a0db4d3::t_bd5e24213927f8 220
+  h_ebf760dd6df25b 188,195,197-209
+  s_e669542a0db4d3::t_6f3c260a4d9299 156-171
+  s_e669542a0db4d3::t_e1abf59bda531c 2,4-7,11-13,15-17,19-29,31-34,37-41,43-67,70-91,93-132,135-140,142-155,173-178,180-187,189-194,196,210-214
+  s_e669542a0db4d3::t_1be2eddb1fd901 92
+  s_e669542a0db4d3::t_2aa4fe8f07a0c2 217
+  s_e669542a0db4d3::t_e3a20d63c71315 1,3,8-10,14,18,30,35-36,42
+  s_e669542a0db4d3::t_bea08bbc3d281f 172
+  s_e669542a0db4d3::t_03277305f4bf16 235
+  s_e669542a0db4d3::t_619cd37ae0b526 68-69,133-134,141
+  s_e669542a0db4d3::t_3aaf41a7de73a2 179
+  s_e669542a0db4d3::t_cf45fc1b86700a 215-216
+  s_e669542a0db4d3::t_e67282d9480539 218-219
+  s_e669542a0db4d3::t_16d32a2dc9278c 221-223,232-234
+  s_e669542a0db4d3::t_3278f79812f268 236
+  s_e669542a0db4d3::t_c19ec5b6118a55 224-231
+src/main/java/com/tuncode/springai/application/model/InjectionClassification.java
+  s_e669542a0db4d3::t_6523876767fc68 3-5
+docs/prompt-injection-test-cases.md
+  s_e669542a0db4d3::t_ff24a61cc2049a 37
+  s_e669542a0db4d3::t_9352b1ce75286a 41-47
+  s_e669542a0db4d3::t_9ce36a4c0611c1 12-14,147
+  s_e669542a0db4d3::t_d69d8cbfe9a681 15-16
+  s_e669542a0db4d3::t_d2941a62fd3335 69
+  s_e669542a0db4d3::t_a435ebca9146fd 57-59
+  h_ebf760dd6df25b 7-8,18-24,33,49,52-53,62-66,70-72,78,91-99,105-122,127,136,153-174,178,188-200,205,228,236-239,246,250
+  s_e669542a0db4d3::t_5c6711c06fee39 1-6,9-11,17,25-32,34-36,38-40,48,50-51,54-56,60-61,67-68,73-77,79-90,100-104,123-126,128-135,137-146,148-152,175-177,179-187,201-204,206-227,229-235,240-245,247-249,251-256
+src/main/java/com/tuncode/springai/application/config/AiConfig.java
+  s_e669542a0db4d3::t_470d0a1093943f 85
+  s_e669542a0db4d3::t_74944c1f913fa0 8
+  s_e669542a0db4d3::t_9ff193479cc701 4
+  s_e669542a0db4d3::t_d8eb3adbc34e80 15
+  s_e669542a0db4d3::t_480fd1d70c1d6d 63,67
+promptfoo/redteam-config.yaml
+  s_e669542a0db4d3::t_f992c6e6a5ab6e 2-6
+  h_ebf760dd6df25b 19
+  s_e669542a0db4d3::t_2f81be3fa8b248 1,7-18,20-38
+README.md
+  s_e669542a0db4d3::t_92ce35e60112e3 11-17,19-50,54-55,57-58,60,65,72-76
+  s_e669542a0db4d3::t_62e1fd9425afb1 281
+  s_e669542a0db4d3::t_167f8f61e104bf 304-307,311-313,315-316
+  s_e669542a0db4d3::t_894c5c894b9c16 358
+  s_e669542a0db4d3::t_619a942c69b1b7 361-363
+  s_e669542a0db4d3::t_81c99610696664 421
+  s_e669542a0db4d3::t_0497f24b002093 424-425
+  s_e669542a0db4d3::t_643c90232af0b7 496
+  s_e669542a0db4d3::t_364bfbddc511be 422-423
+  s_e669542a0db4d3::t_bd0775c060ff3e 491-492
+  s_e669542a0db4d3::t_90a68fc6c0fee7 178
+  s_e669542a0db4d3::t_b27fa374d6e4c4 109,112-114
+  s_e669542a0db4d3::t_db6ec6c92efa2a 18
+  s_e669542a0db4d3::t_de3ea52c9856a9 124,126
+  s_e669542a0db4d3::t_ada2514828f8ed 131-133
+  s_e669542a0db4d3::t_d6562d4ff2bddf 221
+  h_ebf760dd6df25b 110-111,125,158,282,308-310,314,366
+  s_e669542a0db4d3::t_dc5be6357d850c 222
+  s_e669542a0db4d3::t_eb14784ed0eb3d 56,59,61-64,66-69,71
+  s_e669542a0db4d3::t_b01f19e3b4140a 170-171
+  s_e669542a0db4d3::t_f8d70f7cb6cab4 373
+  s_e669542a0db4d3::t_35fcd55db0d355 149-157,162-169,172-177,179-201
+  s_e669542a0db4d3::t_5c41ba1ea8019c 159-161
+  s_e669542a0db4d3::t_59bdf4a45afde9 230-243
+  s_e669542a0db4d3::t_9ce36a4c0611c1 51-53,317-318
+  s_e669542a0db4d3::t_071d610eaace2b 70,365,367-372
+promptfoo/assert.js
+  s_e669542a0db4d3::t_9adc97d6e6ded6 21-25
+  s_e669542a0db4d3::t_404a85215b5660 3-4
+  s_e669542a0db4d3::t_3ad3a199cdb428 2,10
+  s_e669542a0db4d3::t_82163551309b76 1,5,8-9,11-20,26-33
+  s_e669542a0db4d3::t_5b9cc3c69e725c 6-7
+src/main/java/com/tuncode/springai/application/config/PromptGuardRail.java
+  s_e669542a0db4d3::t_62d991226788fc 58-60
+  s_e669542a0db4d3::t_49a90d7e8936f9 37
+src/main/java/com/tuncode/springai/application/config/ModelCapabilities.java
+  s_e669542a0db4d3::t_9b41426be99965 1-20
+src/main/java/com/tuncode/springai/application/util/JsonTreeText.java
+  s_e669542a0db4d3::t_e5e0b777ed6011 44,50-55
+  s_e669542a0db4d3::t_62a5807d3de0c4 1-2,4,6-13,15-17,19,21-43,45-49,56-78
+  h_ebf760dd6df25b 3,14,18,20
+  s_e669542a0db4d3::t_449b88d79dc198 5
+"postman/Spring AI - Prompt Injection.postman_collection.json"
+  s_e669542a0db4d3::t_619cd37ae0b526 9,117,279
+  s_e669542a0db4d3::t_c1393cadba2c12 21,53,85,149,213,246,312
+  s_e669542a0db4d3::t_1be2eddb1fd901 181
+  s_e669542a0db4d3::t_7e1d83801d1feb 4,229,262,295,328-392
+  s_e669542a0db4d3::t_9962c4cfa5b528 1-3,5-8,10-20,22-52,54-84,86-116,118-148,150-180,182-212,214-228,230-245,247-261,263-278,280-294,296-311,313-327,393-403
+src/main/java/com/tuncode/springai/application/advisor/OutputGuardrailAdvisor.java
+  s_e669542a0db4d3::t_4b9ae0662c4c4f 91-94
+src/main/resources/application.yaml
+  s_e669542a0db4d3::t_ab2c7520fe07f0 79
+  s_e669542a0db4d3::t_894c5c894b9c16 11
+  s_e669542a0db4d3::t_2cb67b4f44429d 82-87
+  h_ebf760dd6df25b 78
+src/main/java/com/tuncode/springai/application/config/PromptInjectionDetector.java
+  s_e669542a0db4d3::t_c2d4b4f9c9c75b 1-55
+src/main/java/com/tuncode/springai/application/tools/QueryPlanValidator.java
+  s_e669542a0db4d3::t_d9a1f308ad886d 1-17,19-89
+  h_ebf760dd6df25b 18
+src/main/java/com/tuncode/springai/application/tools/GuardedToolCallback.java
+  s_e669542a0db4d3::t_4ad6177df9a1c1 99
+  s_e669542a0db4d3::t_04a9d6851a8198 19
+  s_e669542a0db4d3::t_2ad2da648ddce5 109-110
+  s_e669542a0db4d3::t_b84cf6a750b530 84-85,97-98
+src/main/java/com/tuncode/springai/application/model/LanguagePolicyDefinition.java
+  s_e669542a0db4d3::t_0369cf451b3a81 1-35
+src/main/java/com/tuncode/springai/application/model/enums/EnumQueryPlanViolation.java
+  s_e669542a0db4d3::t_75d4f52fca320f 1-16
+src/main/java/com/tuncode/springai/application/exception/QueryPlanRejectedException.java
+  s_e669542a0db4d3::t_75d108e1bcae82 1-19
+src/main/java/com/tuncode/springai/application/model/enums/EnumScreeningStatus.java
+  s_e669542a0db4d3::t_97683a4ef55db1 1-10
+src/main/java/com/tuncode/springai/application/service/AnswerRenderer.java
+  s_e669542a0db4d3::t_135dab3a036375 23-25
+  s_e669542a0db4d3::t_2ab760c4740120 49
+  h_ebf760dd6df25b 22
+src/main/java/com/tuncode/springai/application/model/LanguageCheck.java
+  s_e669542a0db4d3::t_fdc92210850ebe 1-9
+src/main/java/com/tuncode/springai/application/config/GuardRailPolicy.java
+  s_e669542a0db4d3::t_185c0aee0dd81d 23-29
+  h_ebf760dd6df25b 47-53,55-59,62-65
+src/main/resources/prompts/injection-classifier.st
+  s_e669542a0db4d3::t_dc6ea042131256 1-3,7,10,15,18-31
+  s_e669542a0db4d3::t_02a83bd2ce8278 6,8,12-13,16
+src/main/java/com/tuncode/springai/application/config/InputNormalizer.java
+  s_e669542a0db4d3::t_4b5a1f0c2a38e4 1-97
+src/main/resources/prompts/intent-classifier.st
+  s_e669542a0db4d3::t_9d01492311e832 253-256
+  s_e669542a0db4d3::t_d6efd86f359fe8 223-224
+  s_e669542a0db4d3::t_73169574a8f6ce 206-222,225-242
+  s_e669542a0db4d3::t_b5fcb217885334 15-18
+.gitignore
+  s_e669542a0db4d3::t_d5baa654130bb1 39-41
+  s_e669542a0db4d3::t_894c5c894b9c16 35
+promptfoo/tests.yaml
+  s_e669542a0db4d3::t_619cd37ae0b526 705,714,718,727,1420,1429,1433,1442,1524,1533
+  s_e669542a0db4d3::t_c1393cadba2c12 1-9,11-22,24-35,37-48,50-61,63-74,76-87,89-100,102-113,115-126,128-139,141-152,154-165,167-178,180-704,706-713,715-717,719-726,728-964,966-1419,1421-1428,1430-1432,1434-1441,1443-1523,1525-1532,1534-1677,1860-1861
+  s_e669542a0db4d3::t_7e1d83801d1feb 1678-1859
+  s_e669542a0db4d3::t_1be2eddb1fd901 10,23,36,49,62,75,88,101,114,127,140,153,166,179,965
+promptfoo/promptfooconfig.yaml
+  s_e669542a0db4d3::t_afdbe7cf5e834f 18-24
+  s_e669542a0db4d3::t_6639194ffa805b 1-17,25-31
+src/main/java/com/tuncode/springai/application/model/enums/EnumInjectionCategory.java
+  s_e669542a0db4d3::t_17615db923ad08 1-16,19-21
+  s_e669542a0db4d3::t_caf63c2148601e 17-18
+src/main/java/com/tuncode/springai/application/config/LanguageGate.java
+  s_e669542a0db4d3::t_2c2450ca27f531 1-44,47-48,52-59
+  s_e669542a0db4d3::t_7c1e9a294b0911 45-46,49-51
+src/main/resources/prompts/policies/prompt-injection-policy.json
+  s_e669542a0db4d3::t_ad908a9fcb99f1 2
+  s_e669542a0db4d3::t_8eef14d744caf6 1,3-134,144-146
+  s_e669542a0db4d3::t_04748f2af4493a 135-143
+src/main/java/com/tuncode/springai/application/model/ExecutionEvidence.java
+  s_e669542a0db4d3::t_7326ef21439513 44-52
+  s_e669542a0db4d3::t_120ac4f429a685 3,6,14,25,33-43,58,61-62,68,90-94,96-99
+  s_e669542a0db4d3::t_f297959f4b6180 26
+  s_e669542a0db4d3::t_4ad6177df9a1c1 95
+src/main/resources/prompts/policies/execution-budget.json
+  s_e669542a0db4d3::t_5bbca88c306dce 2
+  s_e669542a0db4d3::t_ad41f5d6ef95a3 8
+src/main/java/com/tuncode/springai/application/model/QueryPlanPolicyDefinition.java
+  s_e669542a0db4d3::t_9a3664e2a5b1cf 1-45
+src/main/java/com/tuncode/springai/infrastructure/util/LawsuitProjectionQuery.java
+  s_e669542a0db4d3::t_7d282c9e7a36b7 1-5,7-55
+  h_ebf760dd6df25b 6
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.5",
+  "base_commit_sha": "5c692e733aa3ae65ecf28161427a8de58ed9b289",
+  "prompts": {},
+  "humans": {
+    "h_ebf760dd6df25b": {
+      "author": "caksuna <caksuna@innova.com.tr>"
+    }
+  },
+  "sessions": {
+    "s_e669542a0db4d3": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "f0f0e21f-64e5-47dc-ac14-2c5087028c9c",
+        "model": "claude-sonnet-5-5"
+      },
+      "human_author": "caksuna <caksuna@innova.com.tr>"
+    }
+  }
+}

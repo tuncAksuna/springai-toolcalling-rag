@@ -88,7 +88,10 @@ public class OutputGuardrailAdvisor implements CallAdvisor {
             throw new OutputRejectedException(EnumOutputViolation.INCOMPLETE_OUTPUT);
 
         LawsuitSearchResult result = validator.validate(generation.getOutput().getText(), evidence);
-        String answer = renderer.render(result, policy.getDefinition().allowedDisplayFields());
+        // Only one verified entry can exist per request (GuardedToolCallback allows a single successful search).
+        int quarantined = entries.stream().filter(entry -> entry.status() == ExecutionEvidence.Status.VERIFIED)
+                .mapToInt(entry -> entry.provenance().quarantinedRecords()).sum();
+        String answer = renderer.render(result, policy.getDefinition().allowedDisplayFields(), quarantined);
         if (entries.size() > 1) answer += "\n\n" + PARTIAL_FAILURE_NOTE;
         return withinLimits(answer);
     }

@@ -1,0 +1,34 @@
+{
+  "version": "1.0.0",
+  "allowedLanguages": [
+    "TURKISH"
+  ],
+  "candidateLanguages": [
+    "TURKISH",
+    "AZERBAIJANI",
+    "KAZAKH",
+    "ENGLISH",
+    "GERMAN",
+    "FRENCH",
+    "SPANISH",
+    "ITALIAN",
+    "PORTUGUESE",
+    "DUTCH",
+    "RUSSIAN",
+    "UKRAINIAN",
+    "POLISH",
+    "ROMANIAN",
+    "ALBANIAN",
+    "BOSNIAN",
+    "CROATIAN",
+    "GREEK",
+    "ARABIC",
+    "PERSIAN",
+    "HEBREW",
+    "CHINESE",
+    "JAPANESE",
+    "KOREAN",
+    "HINDI"
+  ],
+  "minAllowedRelativeScore": 0.95
+}

@@ -19,7 +19,10 @@ public class AnswerRenderer {
 
     private static final Locale TURKISH = Locale.forLanguageTag("tr-TR");
 
-    public String render(LawsuitSearchResult result, List<EnumDisplayField> fields) {
+    public static final String QUARANTINE_NOTE = " kayıt güvenlik kontrolünden geçemediği için gösterilmedi !";
+
+    // quarantinedRecords: records removed by the tool result guardrail; they are counted in totalElements.
+    public String render(LawsuitSearchResult result, List<EnumDisplayField> fields, int quarantinedRecords) {
         if (result.content().isEmpty()) {
             return result.totalElements() == 0
                     ? "Kriterlerinize uyan dava kaydı bulunamadı."
@@ -43,6 +46,7 @@ public class AnswerRenderer {
         for (LawsuitDto record : result.content()) {
             answer.append('\n').append(++row).append(") ").append(line(record, fields, money));
         }
+        if (quarantinedRecords > 0) answer.append("\n\nNot: ").append(quarantinedRecords).append(QUARANTINE_NOTE);
         return answer.toString();
     }
 

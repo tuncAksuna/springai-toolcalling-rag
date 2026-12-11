@@ -5,6 +5,8 @@ import com.tuncode.springai.application.service.port.out.LawsuitPersistencePort;
 import com.tuncode.springai.infrastructure.entity.LawsuitEntity;
 import com.tuncode.springai.infrastructure.mapper.LawsuitPersistenceMapper;
 import com.tuncode.springai.infrastructure.repository.LawsuitRepository;
+import com.tuncode.springai.infrastructure.util.LawsuitProjectionQuery;
+import jakarta.persistence.EntityManager;
 import lombok.RequiredArgsConstructor;
 import org.springframework.data.domain.Page;
 import org.springframework.data.domain.Pageable;
@@ -20,10 +22,11 @@ public class LawsuitCommandPortAdapter implements LawsuitPersistencePort {
 
     private final LawsuitRepository repository;
     private final LawsuitPersistenceMapper mapper;
+    private final EntityManager entityManager;
 
     @Override
     public Page<LawsuitDto> findAll(Specification<LawsuitEntity> specification, Pageable pageable) {
-        return repository.findAll(specification, pageable).map(mapper::toDto);
+        return LawsuitProjectionQuery.page(entityManager, specification, pageable);
     }
 
     @Override

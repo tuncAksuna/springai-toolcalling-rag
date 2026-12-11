@@ -65,7 +65,13 @@
 			<artifactId>spring-ai-vector-store-advisor</artifactId>
 		</dependency>
 
-		<dependency>
+        <dependency>
+            <groupId>com.github.pemistahl</groupId>
+            <artifactId>lingua</artifactId>
+            <version>1.2.2</version>
+        </dependency>
+
+        <dependency>
 			<groupId>org.postgresql</groupId>
 			<artifactId>postgresql</artifactId>
 			<scope>runtime</scope>

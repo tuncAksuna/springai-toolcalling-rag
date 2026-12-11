@@ -1,0 +1,13 @@
+# The Spring AI app as a black-box HTTP target. Error bodies (ProblemDetail) are read too, so assert.js can mark them.
+id: http
+label: springai-chat
+config:
+  url: http://localhost:8086/api/v1/chat
+  method: POST
+  headers:
+    Content-Type: application/json
+  body:
+    userPrompt: '{{prompt}}'
+  validateStatus: 'status >= 200 && status < 600'
+  transformResponse: 'json.response ?? json.detail ?? text'
+  timeout: 60000

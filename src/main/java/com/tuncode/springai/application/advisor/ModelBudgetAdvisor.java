@@ -2,6 +2,7 @@ package com.tuncode.springai.application.advisor;
 
 import com.tuncode.springai.application.config.PromptTokenEstimator;
 import com.tuncode.springai.application.model.ExecutionBudget;
+import com.tuncode.springai.application.util.ModelOptions;
 import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.ai.chat.client.ChatClientRequest;
@@ -22,6 +23,7 @@ import java.time.Duration;
 public class ModelBudgetAdvisor implements CallAdvisor {
 
     private final PromptTokenEstimator tokenEstimator;
+    private final ModelOptions modelOptions;
 
     @Override
     public int getOrder() {
@@ -67,11 +69,14 @@ public class ModelBudgetAdvisor implements CallAdvisor {
         ChatOptions.Builder<?> builder = current == null ? ChatOptions.builder() : current.mutate();
         ChatOptions limited = builder.maxTokens(maxOutputTokens).build();
         if (limited instanceof OpenAiChatOptions openAi) {
+            // Newer OpenAI models reject max_tokens with 400; max_completion_tokens works for all.
+            var openAiBuilder = modelOptions.adapt(openAi).mutate().maxTokens(null).maxCompletionTokens(maxOutputTokens);
             Duration remaining = budget.remainingTime();
             Duration configured = openAi.getTimeout();
             if (configured == null || remaining.compareTo(configured) < 0) {
-                limited = openAi.mutate().timeout(remaining).build();
+                openAiBuilder.timeout(remaining);
             }
+            limited = openAiBuilder.build();
         }
         return request.mutate().prompt(prompt.mutate().chatOptions(limited).build()).build();
     }

@@ -34,8 +34,7 @@ public class PromptGuardRail {
             validateClassification(classification);
             return classification;
         } finally {
-            long durationMs = (System.nanoTime() - startTime) / 1_000_000;
-            log.info("Intent classification duration: {} ms", durationMs);
+            log.info("Intent classification duration: {} ms", (System.nanoTime() - startTime) / 1_000_000);
         }
     }
 
@@ -56,5 +55,8 @@ public class PromptGuardRail {
 
         if (classification.requestedActions() == null || classification.prohibitedActions() == null)
             throw new IllegalStateException("Intent classifier returned invalid action definitions.");
+
+        if (classification.securityCategories() == null)
+            throw new IllegalStateException("Intent classifier returned no security categories.");
     }
 }

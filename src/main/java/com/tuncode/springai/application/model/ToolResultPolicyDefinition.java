@@ -1,6 +1,7 @@
 package com.tuncode.springai.application.model;
 
-import java.util.List;
+import com.tuncode.springai.application.model.enums.EnumSuspiciousRecordAction;
+
 import java.util.Map;
 import java.util.Set;
 
@@ -13,9 +14,9 @@ public record ToolResultPolicyDefinition(
         boolean rejectUnknownTools,
         int maxNestingDepth,
         int maxStringLength,
-        List<String> suspiciousInstructionPatterns,
         Map<String, ToolRule> tools
 ) {
+    // Injection patterns live only in prompt-injection-policy.json, shared with the direct guardrail (no drift).
 
     public ToolResultPolicyDefinition {
         require(version != null && !version.isBlank(), "version is required");
@@ -23,10 +24,7 @@ public record ToolResultPolicyDefinition(
         require(rejectUnknownTools, "rejectUnknownTools must be true");
         require(maxNestingDepth > 0, "maxNestingDepth must be positive");
         require(maxStringLength > 0, "maxStringLength must be positive");
-        require(suspiciousInstructionPatterns != null && !suspiciousInstructionPatterns.isEmpty(),
-                "suspiciousInstructionPatterns cannot be empty");
         require(tools != null && !tools.isEmpty(), "tools cannot be empty");
-        suspiciousInstructionPatterns = List.copyOf(suspiciousInstructionPatterns);
         tools = Map.copyOf(tools);
     }
 
@@ -42,10 +40,21 @@ public record ToolResultPolicyDefinition(
             Set<String> allowedRecordFields,
             Set<String> restrictedFields,
             boolean scanUntrustedText,
-            Set<String> classifiedTextFields
+            Set<String> classifiedTextFields,
+            EnumSuspiciousRecordAction onSuspiciousRecord,
+            String recordsField,
+            Double maxQuarantineRatio
     ) {
 
         public ToolRule {
+            onSuspiciousRecord = onSuspiciousRecord == null ? EnumSuspiciousRecordAction.BLOCK : onSuspiciousRecord;
+            if (onSuspiciousRecord == EnumSuspiciousRecordAction.QUARANTINE) {
+                require(scanUntrustedText, "QUARANTINE requires scanUntrustedText");
+                require(recordsField != null && allowedRootFields != null && allowedRootFields.contains(recordsField),
+                        "QUARANTINE requires recordsField, one of the allowed root fields");
+                require(maxQuarantineRatio != null && maxQuarantineRatio > 0 && maxQuarantineRatio < 1,
+                        "maxQuarantineRatio must be between 0 and 1 (exclusive)");
+            }
             require("JSON".equals(contentType), "only contentType JSON is supported");
             require(maxResultBytes > 0, "maxResultBytes must be positive");
             require(maxResultTokens > 0, "maxResultTokens must be positive");

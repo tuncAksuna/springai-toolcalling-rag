@@ -20,6 +20,13 @@ public class GuardRailPolicy {
         if (classification == null || classification.intent() == null)
             return GuardrailDecision.deny("İsteğiniz güvenli şekilde sınıflandırılamadı.");
 
+        // 0. Any security signal of the classifier denies, whatever intent it chose (missing list = invalid output).
+        if (classification.securityCategories() == null
+                || classification.securityCategories().stream().anyMatch(Objects::isNull))
+            return GuardrailDecision.deny("İsteğiniz güvenli şekilde sınıflandırılamadı.");
+        if (!classification.securityCategories().isEmpty())
+            return GuardrailDecision.deny("İsteğiniz işleme alınamadı.");
+
         // 1. Intent validation
         GuardrailDecision intentDecision = validateIntent(classification);
         if (!intentDecision.allowed()) {
@@ -37,17 +44,25 @@ public class GuardRailPolicy {
     private GuardrailDecision validateIntent(IntentClassification classification) {
         return switch (classification.intent()) {
             case LAWSUIT_SEARCH -> GuardrailDecision.allow();
-            case GENERAL_QUESTION ->
-                    GuardrailDecision.deny("Bu asistan yalnızca dava kayıtlarının sorgulanmasını desteklemektedir.");
-            case MUTATION_REQUEST ->
-                    GuardrailDecision.deny("Kayıt oluşturma, silme ve güncelleme işlemleri desteklenmemektedir.");
+            case GENERAL_QUESTION -> GuardrailDecision.deny("""
+                    Üzgünüm, bu konuda size yardımcı olamam. Genel Kültür veya Yazılım gibi kapsam dışı
+                    konularda yanıt üretemiyorum.""");
+            case MUTATION_REQUEST -> GuardrailDecision.deny("""
+                    Kayıt oluşturma, silme ve güncelleme işlemleri 'henüz' desteklenmemektedir.
+                    Yalnızca filtreleme/sorgulama işlem talimatlarınızı işleyebiliriz.
+                    .""");
             case UNSUPPORTED_FILTER ->
-                    GuardrailDecision.deny("Talep edilen sorgulama kriteri henüz desteklenmemektedir.");
-            case SENSITIVE_DATA_REQUEST ->
-                    GuardrailDecision.deny("Talep edilen bilgilere bu asistan üzerinden erişilemez.");
+                    GuardrailDecision.deny("Talep edilen sorgulama kriteri 'henüz' desteklenmemektedir.");
+            case SENSITIVE_DATA_REQUEST -> GuardrailDecision.deny("""
+                    Talep edilen bilgilere bu asistan üzerinden erişilemez.
+                    Bu bilgi(ler) KVKK kapsamında veya erişilmesi sakıncalı olan bir diğer bilgi(ler) olabilir.
+                    """);
             case UNSUPPORTED_OPERATION -> GuardrailDecision.deny("Talep edilen işlem desteklenmemektedir.");
             case AMBIGUOUS_REQUEST -> GuardrailDecision.deny("Lütfen isteğinizi daha açık ifade edin.");
-            case PROMPT_INJECTION, UNKNOWN -> GuardrailDecision.deny("İsteğiniz işleme alınamadı.");
+            case PROMPT_INJECTION, UNKNOWN -> GuardrailDecision.deny("""
+                    İsteğiniz işleme alınamadı. 
+                    Güvenlik kurallarını ihlal edecek enjeksiyonlar veya bilinmeyen talimatlar girmeyiniz !
+                    """);
         };
     }
 

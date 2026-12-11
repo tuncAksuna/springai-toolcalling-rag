@@ -1,15 +1,18 @@
 package com.tuncode.springai.application.config;
 
 import com.tuncode.springai.application.advisor.*;
+import org.springframework.ai.chat.client.AdvisorParams;
 import org.springframework.ai.chat.client.ChatClient;
 import org.springframework.ai.chat.prompt.ChatOptions;
 import org.springframework.beans.factory.annotation.Value;
+import org.springframework.boot.context.properties.EnableConfigurationProperties;
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
 import org.springframework.context.annotation.Primary;
 import org.springframework.core.io.Resource;
 
 @Configuration(proxyBeanMethods = false)
+@EnableConfigurationProperties(ModelCapabilities.class)
 public class AiConfig {
 
     @Bean("lawsuitChatClient")
@@ -57,9 +60,11 @@ public class AiConfig {
                         .temperature(0.0)
                         .maxTokens(budgetPolicy.getDefinition().maxOutputTokens()))
                 .defaultAdvisors(modelBudgetAdvisor)
+                .defaultAdvisors(AdvisorParams.toolCallingAdvisorAutoRegister(false))
                 .build();
     }
 
+    // Quarantined like the injection classifier: no tools, no memory, no input guardrail (that would recurse).
     @Bean("intentChatClient")
     public ChatClient intentChatClient(ChatClient.Builder builder, PromptPolicyRegistry registry,
                                        ExecutionBudgetPolicy budgetPolicy,
@@ -77,6 +82,7 @@ public class AiConfig {
                         .temperature(0.0)
                         .maxTokens(budgetPolicy.getDefinition().maxOutputTokens()))
                 .defaultAdvisors(modelBudgetAdvisor)
+                .defaultAdvisors(AdvisorParams.toolCallingAdvisorAutoRegister(false))
                 .build();
     }
 }

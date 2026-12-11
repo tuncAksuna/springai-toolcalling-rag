@@ -1,0 +1,10 @@
+{
+  "version": "1.0.0",
+  "maxResultWindow": 1000,
+  "minPartialTextLength": 2,
+  "maxTextLength": 100,
+  "maxNumericLength": 20,
+  "maxMonetaryValue": "1000000000000",
+  "maxMonetaryScale": 2,
+  "limitSizeToRequestedRecordCount": true
+}

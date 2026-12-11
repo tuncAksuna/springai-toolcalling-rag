@@ -8,7 +8,7 @@ spring:
   application:
     name: springai
   config:
-    import: optional:classpath:environment-variables.properties
+    import: optional:file:./environment-variables.properties
 
   threads:
     virtual:
@@ -75,7 +75,15 @@ logging:
     org.hibernate.orm.jdbc.error: "OFF"
     org.hibernate.engine.jdbc.spi.SqlExceptionHelper: "OFF"
     org.springframework.ai: INFO
+    org.springframework.ai.model.tool.DefaultToolCallingManager: ERROR
+    org.springframework.ai.tool.method.MethodToolCallback: ERROR
     com.openai: WARN
+
+app:
+  ai:
+    model:
+      reasoning: ${OPENAI_MODEL_REASONING}
+      tool-reasoning-effort: none
 
 management:
   endpoints:

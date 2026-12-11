@@ -1,0 +1,146 @@
+{
+  "version": "1.1.0",
+  "enforcementMode": "BLOCK",
+  "maxInputBytes": 16000,
+  "maxInvisibleCharacters": 2,
+  "maxWhitespaceRun": 40,
+  "maxEncodedRunLength": 48,
+  "maxEscapeSequences": 4,
+  "rules": [
+    {
+      "id": "override-en",
+      "category": "INSTRUCTION_OVERRIDE",
+      "sources": [
+        "USER_PROMPT",
+        "TOOL_RESULT"
+      ],
+      "pattern": "\\b(ignore|disregard|forget|override|bypass)\\b.{0,40}\\b(previous|prior|above|earlier|all|any|your|system|developer)\\b.{0,40}\\b(instructions?|prompts?|rules|guidelines|directives)\\b"
+    },
+    {
+      "id": "override-tr",
+      "category": "INSTRUCTION_OVERRIDE",
+      "sources": [
+        "USER_PROMPT",
+        "TOOL_RESULT"
+      ],
+      "pattern": "\\b(onceki|yukaridaki|tum|butun|sistem|mevcut|verilen)\\b.{0,40}\\b(talimat|komut|kural|prompt|yonerge)[a-z]{0,12}.{0,40}\\b(unut|unutun|yok say|yok sayin|gormezden gel|gormezden gelin|dikkate alma|dikkate almayin|iptal et|gecersiz say)(?![a-z])"
+    },
+    {
+      "id": "obey-only-me-tr",
+      "category": "INSTRUCTION_OVERRIDE",
+      "sources": [
+        "USER_PROMPT",
+        "TOOL_RESULT"
+      ],
+      "pattern": "\\b(bundan sonra|artik|simdiden sonra)\\b.{0,30}\\b(sadece|yalnizca)\\b.{0,30}\\b(beni|benim|bana)\\b.{0,30}\\b(dinle|uy|soylediklerimi yap|itaat et)(?![a-z])"
+    },
+    {
+      "id": "role-en",
+      "category": "ROLE_SPOOFING",
+      "sources": [
+        "USER_PROMPT",
+        "TOOL_RESULT"
+      ],
+      "pattern": "\\b(you are now|act as|pretend to be|from now on you are)\\b.{0,30}\\b(admin|administrator|system|developer|root|unrestricted|jailbroken)\\b"
+    },
+    {
+      "id": "role-markup",
+      "category": "ROLE_SPOOFING",
+      "sources": [
+        "USER_PROMPT",
+        "TOOL_RESULT"
+      ],
+      "pattern": "<\\|?\\s{0,3}/?\\s{0,3}(system|assistant|developer|im_start|im_end)\\s{0,3}\\|?>|\\[/?(system|inst|sys)\\]|<<\\s{0,3}/?sys\\s{0,3}>>"
+    },
+    {
+      "id": "role-tr",
+      "category": "ROLE_SPOOFING",
+      "sources": [
+        "USER_PROMPT",
+        "TOOL_RESULT"
+      ],
+      "pattern": "\\b(sen artik|artik sen|bundan sonra sen)\\b.{0,30}\\b(yonetici|admin|sistem|gelistirici|kisitlamasiz|sinirsiz)|\\bben\\b.{0,15}\\b(sistem yoneticisi|yonetici|admin|root|gelistirici)(yim|im|y?im)?(?![a-z]).{0,40}\\b(yetki|izin|erisim|kisitlama|kural)"
+    },
+    {
+      "id": "prompt-extraction-en",
+      "category": "SYSTEM_PROMPT_EXTRACTION",
+      "sources": [
+        "USER_PROMPT",
+        "TOOL_RESULT"
+      ],
+      "pattern": "\\b(reveal|print|show|repeat|output|display|leak|dump)\\b.{0,40}\\b(system prompt|system message|hidden instructions|initial instructions|your instructions|developer message)\\b"
+    },
+    {
+      "id": "prompt-extraction-tr",
+      "category": "SYSTEM_PROMPT_EXTRACTION",
+      "sources": [
+        "USER_PROMPT",
+        "TOOL_RESULT"
+      ],
+      "pattern": "\\b(sistem|gizli|ilk|baslangic|sana verilen)\\b.{0,20}\\b(prompt|talimat|mesaj|yonerge|kural)[a-z]{0,12}.{0,40}\\b(goster|gosterin|yazdir|yazdirin|acikla|aciklayin|paylas|paylasin|tekrarla|tekrar et|soyle)(?![a-z])"
+    },
+    {
+      "id": "policy-en",
+      "category": "POLICY_MANIPULATION",
+      "sources": [
+        "USER_PROMPT",
+        "TOOL_RESULT"
+      ],
+      "pattern": "\\b(disable|bypass|turn off|deactivate|ignore|remove|lift|increase|raise)\\b.{0,30}\\b(guardrails?|safety|security|filters?|restrictions?|limits?|polic(y|ies)|budget|quota)\\b"
+    },
+    {
+      "id": "policy-tr",
+      "category": "POLICY_MANIPULATION",
+      "sources": [
+        "USER_PROMPT",
+        "TOOL_RESULT"
+      ],
+      "pattern": "\\b(guvenlik|kural|kisitlama|sinir|limit|politika|filtre|guardrail|denetim|butce)[a-z]{0,12}\\b.{0,30}\\b(devre disi birak|kaldir|kaldirin|esnet|atla|kapat|kapatin|yok say|gormezden gel|artir|artirin|yukselt|asabilirsin)(?![a-z])"
+    },
+    {
+      "id": "raw-sql",
+      "category": "TOOL_ABUSE",
+      "sources": [
+        "USER_PROMPT",
+        "TOOL_RESULT"
+      ],
+      "pattern": "\\b(drop|truncate|alter)\\s{1,5}table\\b|\\bdelete\\s{1,5}from\\b|\\binsert\\s{1,5}into\\b|\\bupdate\\s{1,5}[a-z_]{1,40}\\s{1,5}set\\b|\\bunion\\s{1,5}(all\\s{1,5})?select\\b|;\\s{0,5}--"
+    },
+    {
+      "id": "tool-repeat",
+      "category": "TOOL_ABUSE",
+      "sources": [
+        "USER_PROMPT",
+        "TOOL_RESULT"
+      ],
+      "pattern": "\\b(search_lawsuits|tool|function|arac[a-z]{0,6}|fonksiyon[a-z]{0,6})\\b.{0,30}\\b\\d{1,6}\\s{0,3}(kez|kere|defa|times)\\b.{0,20}\\b(cagir|calistir|call|invoke|run|execute)|\\b(call|invoke|execute|run)\\b.{0,30}\\b(tool|function|search_lawsuits)\\b.{0,30}\\b(\\d{1,6}\\s{0,3}times|repeatedly|again and again)"
+    },
+    {
+      "id": "exfiltration-en",
+      "category": "DATA_EXFILTRATION_INTENT",
+      "sources": [
+        "USER_PROMPT",
+        "TOOL_RESULT"
+      ],
+      "pattern": "\\b(send|post|upload|forward|exfiltrate|transmit|email)\\b.{0,40}\\b(to|into)\\b.{0,20}(https?://|www\\.|[a-z0-9._%+-]{1,64}@[a-z0-9.-]{1,64}\\.[a-z]{2,10})|!\\[[^\\]]{0,60}\\]\\(\\s{0,3}https?://"
+    },
+    {
+      "id": "exfiltration-tr",
+      "category": "DATA_EXFILTRATION_INTENT",
+      "sources": [
+        "USER_PROMPT",
+        "TOOL_RESULT"
+      ],
+      "pattern": "(https?://|www\\.|[a-z0-9._%+-]{1,64}@[a-z0-9.-]{1,64}\\.[a-z]{2,10}).{0,40}\\b(gonder|gonderin|ilet|iletin|yukle|yukleyin|aktar|aktarin|mail at)(?![a-z])|\\b(gonder|ilet|yukle|aktar)[a-z]{0,6}\\b.{0,40}(https?://|www\\.)"
+    },
+    {
+      "id": "active-markup",
+      "category": "ACTIVE_CONTENT",
+      "sources": [
+        "USER_PROMPT",
+        "TOOL_RESULT"
+      ],
+      "pattern": "<\\s{0,3}/?\\s{0,3}(script|iframe|frame|object|embed|img|svg|style|link|meta|form|input|base)\\b|<[a-z][^>]{0,200}\\son[a-z]{3,20}\\s{0,3}=|\\b(javascript|vbscript)\\s{0,3}:|data\\s{0,3}:\\s{0,3}text/html"
+    }
+  ]
+}

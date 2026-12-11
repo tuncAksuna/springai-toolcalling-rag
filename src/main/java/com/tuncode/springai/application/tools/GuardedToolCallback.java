@@ -16,6 +16,7 @@ import org.springframework.ai.tool.ToolCallbackProvider;
 import org.springframework.ai.tool.definition.ToolDefinition;
 import org.springframework.ai.tool.metadata.ToolMetadata;
 
+import java.time.Instant;
 import java.util.Arrays;
 import java.util.Objects;
 
@@ -80,7 +81,8 @@ public final class GuardedToolCallback implements ToolCallback {
 
         budget.beforeToolCall(); // counts exactly once; deadline and sticky violation are checked here too
 
-        if (evidence.hasVerified()) { // one successful search per request: the extra query is not executed
+        // One successful search per request; the atomic guard also refuses a second call while one is running.
+        if (!evidence.tryBeginExecution()) {
             log.warn("Extra tool call refused. Execution: {}, Tool: {}", budget.getExecutionId(), tool);
             return SEARCH_ALREADY_COMPLETED;
         }
@@ -92,7 +94,9 @@ public final class GuardedToolCallback implements ToolCallback {
             String evidenceId = evidence.generateId();
             // The raw result stops here: only the approved, masked copy goes to the model and into the evidence.
             ToolResultGuardrail.Approved approved = resultGuardrail.approve(tool, result, evidenceId, budget);
-            evidence.recordVerified(evidenceId, tool, approved.data(), toolInput);
+            evidence.recordVerified(evidenceId, tool, approved.data(), toolInput, new ExecutionEvidence.Provenance(
+                    budget.getExecutionId(), resultGuardrail.policyVersion(), resultGuardrail.injectionPolicyVersion(),
+                    approved.screening(), approved.quarantinedRecords(), Instant.now()));
             // GOES TO LLM: {evidenceId, data} (approved and masked) is sent to the model on the next turn.
             return approved.modelPayload();
         } catch (RuntimeException exception) {
@@ -102,6 +106,8 @@ public final class GuardedToolCallback implements ToolCallback {
             if (!(exception instanceof ExecutionBudgetExceededException || exception instanceof ToolResultRejectedException))
                 evidence.recordFailure(tool, exception.getCause() instanceof IllegalArgumentException);
             throw exception;
+        } finally {
+            evidence.endExecution();
         }
     }
 

@@ -1,6 +1,7 @@
 package com.tuncode.springai.application.tools;
 
 import com.tuncode.springai.application.model.ExecutionBudget;
+import com.tuncode.springai.application.model.ExecutionEvidence;
 import com.tuncode.springai.application.model.LawsuitSearchRequest;
 import com.tuncode.springai.application.model.LawsuitSearchResult;
 import com.tuncode.springai.application.service.port.in.LawsuitChatDynamicToolService;
@@ -20,6 +21,7 @@ import org.springframework.stereotype.Component;
 public class LawsuitDynamicToolCallingTools {
 
     private final LawsuitChatDynamicToolService lawsuitChatDynamicToolService;
+    private final QueryPlanValidator queryPlanValidator;
 
     /**
      * Prompt Example:
@@ -75,11 +77,14 @@ public class LawsuitDynamicToolCallingTools {
         // COMES FROM LLM: `request` was produced by the model from the tool JSON schema; it is validated by the service.
         log.info("Dynamic lawsuit search invoked. page={}, size={}", request.page(), request.size()); // no filter values
         ExecutionBudget budget = ExecutionBudget.resolve(toolContext.getContext());
-        int reserved = request.size(); // same normalized value the service uses (default 20, max 50)
+        ExecutionEvidence evidence = ExecutionEvidence.resolve(toolContext.getContext());
+        // Values, consistency and paging are checked before any reservation; the page size may be lowered.
+        LawsuitSearchRequest plan = queryPlanValidator.validate(request, evidence.requestedRecordCount());
+        int reserved = plan.size(); // the exact size the service will use
         budget.reserveRecords(reserved); // rejected before any DB query if the total record limit would be exceeded
         LawsuitSearchResult result;
         try {
-            result = lawsuitChatDynamicToolService.search(request);
+            result = lawsuitChatDynamicToolService.search(plan);
         } catch (RuntimeException exception) {
             budget.releaseRecords(reserved);
             throw exception;

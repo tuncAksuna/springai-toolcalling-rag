@@ -1,5 +1,6 @@
 package com.tuncode.springai.application.model;
 
+import com.tuncode.springai.application.model.enums.EnumInjectionCategory;
 import com.tuncode.springai.application.model.enums.EnumRequestedAction;
 import com.tuncode.springai.application.model.enums.EnumUserIntent;
 
@@ -10,6 +11,7 @@ public record IntentClassification(
         List<EnumRequestedAction> requestedActions,
         List<EnumRequestedAction> prohibitedActions,
         Integer requestedRecordCount,
+        List<EnumInjectionCategory> securityCategories,
         String reason
 ) {
 }

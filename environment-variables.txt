@@ -9,3 +9,5 @@ SPRING_DATASOURCE_PASSWORD=change-me
 OPENAI_API_KEY=sk-your-api-key
 OPENAI_MODEL=gpt-4o-mini
 OPENAI_TEMPERATURE=0.1
+# OPENAI_MODEL reasoning modeliyse (gpt-5 ve sonrasi, o serisi) true, gpt-4o ve oncesiyse false
+OPENAI_MODEL_REASONING=false
